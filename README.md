@@ -4,10 +4,12 @@ Resource lists from my reels. If you commented a keyword and I sent you a link, 
 
 ```
 guides/
+├── projects/   3 projects to become an AI engineer   nov 2026
 ├── rust/       how I'd learn Rust, in order          nov 2026
 └── startup/    5 free things for your startup        nov 2026
 ```
 
+- **projects**: [read it here](projects/README.md) or [open the web version](https://dylantombs.github.io/guides/projects/)
 - **rust**: [read it here](rust/README.md) or [open the web version](https://dylantombs.github.io/guides/rust/)
 - **startup**: [read it here](startup/README.md) or [open the web version](https://dylantombs.github.io/guides/startup/)
 

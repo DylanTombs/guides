@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3 projects to become an AI engineer</title>
+<meta name="description" content="Build your own AI model, turn it into a live AI system, then make it improve itself. The starting GitHub repos and free datasets for each.">
+<meta property="og:title" content="3 projects to become an AI engineer">
+<meta property="og:description" content="nanoGPT, World Monitor and Karpathy's autoresearch, plus free datasets for each.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/projects/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>3 projects to become an AI engineer</h1>
+  <p class="subtitle">Build your own AI model, turn it into a live AI system, then make it improve itself. The starting repos and free datasets for each.</p>
+  <p class="byline"><strong>Dylan</strong> · Nov 2026</p>
+  <hr>
+
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener noreferrer">nanoGPT</a> <span>· Andrej Karpathy</span></li>
+      <li><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer">World Monitor</a> <span>· open source, live demo at worldmonitor.app</span></li>
+      <li><a href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener noreferrer">autoresearch</a> <span>· Andrej Karpathy</span></li>
+    </ol>
+  </nav>
+
+  <p>Do them in order, because each one builds on the last. First you build a model and learn how it works. Then you plug it into live data so it does something useful. Then you make it get better on its own. Everything here is free to download. The only thing that costs money is GPU time for the bigger training runs, which you can rent by the hour.</p>
+
+  <h2>1. Build your own AI model</h2>
+  <p class="who">nanoGPT · Andrej Karpathy</p>
+  <figure><img src="img/nanogpt.jpg" alt="The nanoGPT repository on GitHub" width="1400" height="530" loading="lazy"><figcaption>github.com/karpathy/nanoGPT</figcaption></figure>
+  <p>A small GPT you can read end to end: the model is one file and the training loop is another. Train it on any text and you'll learn the architecture behind Claude and ChatGPT, attention included. Then make it yours: fine-tune it on your own data.</p>
+  <p>Karpathy has since built a bigger version, <a href="https://github.com/karpathy/nanochat" target="_blank" rel="noopener noreferrer">nanochat</a>, that goes all the way to a chat interface. Learn on nanoGPT, then move up.</p>
+  <p><strong>Free data:</strong> the Shakespeare set that ships with the repo (trains in minutes), OpenWebText (the repo has a script to fetch it), or <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu" target="_blank" rel="noopener noreferrer">FineWeb-Edu</a> on Hugging Face.</p>
+  <p class="go"><a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener noreferrer">Open on GitHub →</a></p>
+
+  <h2>2. Build it into a real-life AI system</h2>
+  <p class="who">World Monitor · open source (AGPL-3.0)</p>
+  <figure><img src="img/worldmonitor.jpg" alt="The World Monitor dashboard: a live world map with layers, news feeds and AI insights" width="1400" height="908" loading="lazy"><figcaption>worldmonitor.app</figcaption></figure>
+  <p>A live world map with ships, flights, news and dozens of other layers, plus an AI panel that writes analysis on top of it. Open the live demo to see the target, then read the code to see how the feeds come in.</p>
+  <p>Then build your own version: pull in a few live feeds, put them on one map, and have your model write the analysis.</p>
+  <p><strong>Free feeds:</strong></p>
+  <ul class="extras">
+    <li><a href="https://aisstream.io" target="_blank" rel="noopener noreferrer">AISStream</a>: live ship positions over a websocket. Free API key.</li>
+    <li><a href="https://opensky-network.org/data/api" target="_blank" rel="noopener noreferrer">OpenSky Network</a>: live flights, with a free REST API.</li>
+    <li><a href="https://www.gdeltproject.org" target="_blank" rel="noopener noreferrer">GDELT</a>: world news events, updated every 15 minutes.</li>
+    <li><a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">Open-Meteo</a>: weather, no key needed.</li>
+  </ul>
+  <p class="go"><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer">Open on GitHub →</a> &nbsp; <a href="https://www.worldmonitor.app" target="_blank" rel="noopener noreferrer">Live demo →</a></p>
+
+  <h2>3. Make it improve itself (RSI)</h2>
+  <p class="who">autoresearch · Andrej Karpathy</p>
+  <figure><img src="img/autoresearch.jpg" alt="autoresearch progress chart: 83 experiments, 15 kept improvements, validation loss stepping down" width="1400" height="694" loading="lazy"><figcaption>83 experiments, 15 kept · github.com/karpathy/autoresearch</figcaption></figure>
+  <p>RSI is recursive self-improvement: the AI learns from its own mistakes and improves itself. In autoresearch, an AI agent edits the model's training code, trains for 5 minutes, checks whether the score got better, keeps the change or throws it away, and repeats. You leave it overnight and wake up to a better model.</p>
+  <p>It runs on a small GPT, so it picks up where project 1 left off. It needs an NVIDIA GPU, so rent one by the hour if you don't have one. The training data downloads with the repo's own script.</p>
+  <p class="go"><a href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener noreferrer">Open on GitHub →</a></p>
+
+  <h2>Extras</h2>
+  <p>If you want to go deeper.</p>
+  <ul class="extras">
+    <li><a href="https://github.com/rasbt/LLMs-from-scratch" target="_blank" rel="noopener noreferrer">Build a Large Language Model (From Scratch)</a>, Sebastian Raschka. The step-by-step version of project 1: code for building, pretraining and fine-tuning a GPT-like model.</li>
+    <li><a href="https://github.com/karpathy/build-nanogpt" target="_blank" rel="noopener noreferrer">build-nanogpt</a>, Andrej Karpathy. A video lecture plus code where he builds nanoGPT from an empty file.</li>
+    <li><a href="https://github.com/jennyzzt/dgm" target="_blank" rel="noopener noreferrer">Darwin Gödel Machine</a>, Sakana AI. A coding agent that rewrites its own code and tests every change on coding benchmarks. The stricter version of project 3. <a href="https://sakana.ai/dgm/" target="_blank" rel="noopener noreferrer">Blog post</a>.</li>
+  </ul>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
