@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 modules to become a machine learning engineer</title>
+<meta name="description" content="Linear algebra, reinforcement learning, matrix calculus, probability and statistics, and deep learning. One free course for each, plus a Transformer built from scratch.">
+<meta property="og:title" content="5 modules to become a machine learning engineer">
+<meta property="og:description" content="3Blue1Brown, David Silver, Parr &amp; Howard, Harvard Stats 110 and Karpathy: the free courses, plus a Transformer from scratch.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/maths/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>5 modules to become a machine learning engineer</h1>
+  <p class="subtitle">The maths under every model, then the models built on it. One free course for each, plus the Transformer I built with them.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener noreferrer">Essence of linear algebra</a> <span>· 3Blue1Brown</span></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLzuuYNsE1EZAXYR4FJ75jcJseBmo4KQ9-" target="_blank" rel="noopener noreferrer">RL Course</a> <span>· David Silver, UCL / DeepMind</span></li>
+      <li><a href="https://explained.ai/matrix-calculus/" target="_blank" rel="noopener noreferrer">The Matrix Calculus You Need For Deep Learning</a> <span>· Terence Parr &amp; Jeremy Howard</span></li>
+      <li><a href="https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo" target="_blank" rel="noopener noreferrer">Statistics 110: Probability</a> <span>· Joe Blitzstein, Harvard</span></li>
+      <li><a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener noreferrer">Neural Networks: Zero to Hero</a> <span>· Andrej Karpathy</span></li>
+      <li><a href="https://github.com/DylanTombs/Transformer" target="_blank" rel="noopener noreferrer">My Transformer, from scratch</a> <span>· GitHub</span></li>
+    </ol>
+  </nav>
+
+  <p>These are the modules that sit under every model you'll use. The first four are the maths: how a model represents things, how it learns from rewards, how it learns from its mistakes, and the statistics every algorithm is built on. The last one puts it all together. Everything here is free.</p>
+
+  <h2>1. Linear algebra</h2>
+  <p class="who">Essence of linear algebra · 3Blue1Brown</p>
+  <div class="pair">
+    <figure><img src="img/3b1b.jpg" alt="The Essence of linear algebra course by 3Blue1Brown" width="1178" height="870" loading="lazy"><figcaption>3blue1brown.com</figcaption></figure>
+    <figure><img src="img/linear-algebra.jpg" alt="Words as points in space: three clusters of vectors on 3D axes" width="1080" height="620" loading="lazy"><figcaption>words as points in space</figcaption></figure>
+  </div>
+  <p>It's the maths behind every AI research paper, and it describes how AI sees words: each one becomes a vector, a point in space, and words with similar meanings sit close together. This series builds the intuition with animations instead of proofs.</p>
+  <p><strong>Focus on:</strong> vectors, matrix multiplication, linear transformations, eigenvectors.</p>
+  <p class="go"><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener noreferrer">Watch on YouTube →</a> &nbsp; <a href="https://www.3blue1brown.com/topics/linear-algebra" target="_blank" rel="noopener noreferrer">On 3blue1brown.com →</a></p>
+
+  <h2>2. Reinforcement learning</h2>
+  <p class="who">RL Course · David Silver, UCL / DeepMind</p>
+  <figure><img src="img/reinforcement-learning.jpg" alt="A grid world where every tile has risen to its value, forming a ramp up to the goal" width="1080" height="620" loading="lazy"><figcaption>the value function: every square learns how close it is to the reward</figcaption></figure>
+  <p>It's how we teach AI by trial and error. We reward good answers, and that nudges the model in the right direction. It's also how today's reasoning models get trained further after pretraining.</p>
+  <p><strong>Focus on:</strong> rewards, policies, value functions, exploration.</p>
+  <p class="go"><a href="https://www.youtube.com/playlist?list=PLzuuYNsE1EZAXYR4FJ75jcJseBmo4KQ9-" target="_blank" rel="noopener noreferrer">Watch on YouTube →</a></p>
+
+  <h2>3. Matrix calculus</h2>
+  <p class="who">The Matrix Calculus You Need For Deep Learning · Terence Parr &amp; Jeremy Howard</p>
+  <figure><img src="img/matrix-calculus.jpg" alt="A ball rolling down a loss surface into the lowest valley, with the momentum update equations" width="1080" height="620" loading="lazy"><figcaption>gradient descent with momentum</figcaption></figure>
+  <p>It's how AI learns from its mistakes. It finds the gradient of the error and moves the model downhill, with momentum. This free guide covers exactly the calculus you need for that and nothing more.</p>
+  <p><strong>Focus on:</strong> gradients, Jacobians, the chain rule over vectors (that's backpropagation).</p>
+  <p class="go"><a href="https://explained.ai/matrix-calculus/" target="_blank" rel="noopener noreferrer">Read it free →</a></p>
+
+  <h2>4. Probability and statistics</h2>
+  <p class="who">Statistics 110: Probability · Joe Blitzstein, Harvard</p>
+  <figure><img src="img/stats110.jpg" alt="The Statistics 110: Probability lecture playlist" width="1179" height="870" loading="lazy"><figcaption>Harvard's Stat 110 lectures</figcaption></figure>
+  <p>Almost every machine learning algorithm is built on its foundations. Training AI is just fitting a model to its data, and these lectures give you the basics behind it.</p>
+  <p><strong>Focus on:</strong> conditional probability, Bayes' rule, distributions, expectation.</p>
+  <p class="go"><a href="https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo" target="_blank" rel="noopener noreferrer">Watch on YouTube →</a></p>
+
+  <h2>5. Deep learning</h2>
+  <p class="who">Neural Networks: Zero to Hero · Andrej Karpathy</p>
+  <figure><img src="img/deep-learning.jpg" alt="Transformer layers stacked one behind another, with attention and feedforward networks" width="1080" height="620" loading="lazy"><figcaption>a Transformer: layers that each learn different patterns</figcaption></figure>
+  <p>This is where everything comes together. AI is built from many layers that learn different patterns. Karpathy codes it all up from scratch, from backpropagation to a working GPT, so the first four modules all show up in real code.</p>
+  <p><strong>Focus on:</strong> backpropagation, training loops, attention.</p>
+  <p class="go"><a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener noreferrer">Start the course →</a></p>
+
+  <h2>My project: a Transformer from scratch</h2>
+  <p class="who">DylanTombs/Transformer · PyTorch</p>
+  <figure><img src="img/transformer.jpg" alt="The Transformer repository on GitHub: encoder and decoder diagram" width="792" height="631" loading="lazy"><figcaption>github.com/DylanTombs/Transformer</figcaption></figure>
+  <p>An encoder–decoder Transformer in PyTorch that forecasts a stock's next-day close from the previous 30 days of price and indicator data. Every part (embeddings, attention, masking, the encoder and decoder layers) is written by hand, so it doubles as a guide to how a Transformer works on time series.</p>
+  <p class="go"><a href="https://github.com/DylanTombs/Transformer" target="_blank" rel="noopener noreferrer">Open on GitHub →</a></p>
+
+  <h2>Extras</h2>
+  <p>If you want to go deeper.</p>
+  <ul class="extras">
+    <li><a href="http://incompleteideas.net/book/the-book-2nd.html" target="_blank" rel="noopener noreferrer">Reinforcement Learning: An Introduction</a>, Sutton &amp; Barto. The standard RL textbook, free online.</li>
+    <li><a href="https://spinningup.openai.com/" target="_blank" rel="noopener noreferrer">Spinning Up in Deep RL</a>, OpenAI. RL with neural networks, with code.</li>
+    <li><a href="https://d2l.ai/" target="_blank" rel="noopener noreferrer">Dive into Deep Learning</a>. A free interactive book with code for every chapter.</li>
+  </ul>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
