@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I'd learn Python from scratch</title>
+<meta name="description" content="The free resources I'd use to learn Python from zero, in order: a 30-day roadmap, Harvard's Python course, a tool to watch your code run, then your first real projects.">
+<meta property="og:title" content="How I'd learn Python from scratch">
+<meta property="og:description" content="30 Days of Python, Harvard CS50P, PyVisualizer, Kaggle's Titanic and 50+ project ideas. All free.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/python/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>How I'd learn Python from scratch</h1>
+  <p class="subtitle">The free resources I'd use, in order. A day-by-day roadmap, Harvard's Python course, a tool to watch your code run, then your first real projects.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://github.com/Asabeneh/30-Days-Of-Python" target="_blank" rel="noopener noreferrer">30 Days of Python</a> <span>· GitHub</span></li>
+      <li><a href="https://www.youtube.com/watch?v=nLRL_NcnK-4" target="_blank" rel="noopener noreferrer">Harvard CS50's Python course</a> <span>· full course on YouTube</span></li>
+      <li><a href="https://pyvisualizer.dev/" target="_blank" rel="noopener noreferrer">PyVisualizer</a> <span>· watch your code run</span></li>
+      <li><a href="https://www.kaggle.com/competitions/titanic" target="_blank" rel="noopener noreferrer">Titanic</a> <span>· Kaggle</span></li>
+      <li><a href="https://www.datacamp.com/blog/60-python-projects-for-all-levels-expertise" target="_blank" rel="noopener noreferrer">Python projects for all levels</a> <span>· DataCamp</span></li>
+    </ol>
+  </nav>
+
+  <p>If I was a beginner learning how to code, I'd learn Python. It's easy to pick up, it's always in demand, and it's the language most AI work is done in. Everything here is free. Do steps 1 and 2 side by side, keep step 3 open while you practise, then build.</p>
+
+  <h2>1. Follow a roadmap</h2>
+  <p class="who">30 Days of Python · Asabeneh, GitHub</p>
+  <figure><img src="img/30days.jpg" alt="30 Days Of Python" width="345" height="54" loading="lazy" style="width:auto;max-width:100%;margin:0 auto"><figcaption>github.com/Asabeneh/30-Days-Of-Python</figcaption></figure>
+  <p>One topic a day, from setting up to building your first projects. Each day explains the idea, shows the code, and ends with exercises, so you're writing Python from day one. It says 30 days, but go at your own pace.</p>
+  <p class="go"><a href="https://github.com/Asabeneh/30-Days-Of-Python" target="_blank" rel="noopener noreferrer">Open on GitHub →</a></p>
+
+  <h2>2. Watch Harvard's Python course</h2>
+  <p class="who">CS50's Introduction to Programming with Python · Harvard, on freeCodeCamp</p>
+  <figure><img src="img/cs50.jpg" alt="Thumbnail of Harvard CS50's Python Programming Course on YouTube" width="1000" height="548" loading="lazy"><figcaption>The whole course in one video, about 16 hours</figcaption></figure>
+  <p>The best videos for speedrunning Python. Harvard's lectures, start to finish, in one video. Watch a lecture, then do the matching days of the roadmap.</p>
+  <p>Want the problem sets and a free certificate? The same course is on <a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener noreferrer">Harvard's own site</a>.</p>
+  <p class="go"><a href="https://www.youtube.com/watch?v=nLRL_NcnK-4" target="_blank" rel="noopener noreferrer">Watch on YouTube →</a></p>
+
+  <h2>3. Watch your code run</h2>
+  <p class="who">PyVisualizer</p>
+  <figure><img src="img/pyvisualize.jpg" alt="PyVisualize: watch your code run, one step at a time, with a function stepping through a stack" width="1322" height="696" loading="lazy"><figcaption>Step through your code one line at a time</figcaption></figure>
+  <p>Paste in your code and step through it one line at a time. You see every variable, list and stack change as it runs. When something in the course doesn't click, run it here. It helps me learn so much faster.</p>
+  <p class="go"><a href="https://pyvisualizer.dev/" target="_blank" rel="noopener noreferrer">Open PyVisualizer →</a></p>
+
+  <h2>4. Your first real project: the Titanic</h2>
+  <p class="who">Titanic, Machine Learning from Disaster · Kaggle</p>
+  <figure><img src="img/titanic.jpg" alt="The Kaggle Titanic competition page" width="938" height="520" loading="lazy"><figcaption>kaggle.com/competitions/titanic</figcaption></figure>
+  <p>The classic first project. You get the passenger list (age, ticket class, sex and more) and predict who survived. It's your first taste of machine learning, the competition never closes, and Kaggle has step-by-step notebooks to get you started.</p>
+  <p class="go"><a href="https://www.kaggle.com/competitions/titanic" target="_blank" rel="noopener noreferrer">Open on Kaggle →</a></p>
+
+  <h2>5. Pick two or three projects from here</h2>
+  <p class="who">Python projects for all levels · DataCamp</p>
+  <figure><img src="img/projects.jpg" alt="TL;DR of the article: 50+ Python project ideas across beginner, intermediate, advanced and fun categories" width="1712" height="602" loading="lazy"><figcaption>Beginner to advanced, with datasets</figcaption></figure>
+  <p>Project ideas from beginner to advanced, each with a dataset to use. Bike sharing demand, real-time license plate recognition, credit card fraud, movie recommenders. Pick two or three that genuinely interest you. They'll look great on your CV.</p>
+  <p class="go"><a href="https://www.datacamp.com/blog/60-python-projects-for-all-levels-expertise" target="_blank" rel="noopener noreferrer">Read the list →</a></p>
+
+  <h2>Extras</h2>
+  <ul class="extras">
+    <li><a href="https://pythontutor.com" target="_blank" rel="noopener noreferrer">Python Tutor</a>. Another free code visualiser, around for years, also works for other languages.</li>
+    <li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">The official Python tutorial</a>. Dry, but it's the source. Good for looking things up.</li>
+  </ul>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
