@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I'd learn AI before 2027</title>
+<meta name="description" content="The roadmap: the maths, the machine learning, three fun projects and the certificates. Books, courses and links, mostly free.">
+<meta property="og:title" content="How I'd learn AI before 2027">
+<meta property="og:description" content="Linear algebra, deep learning and statistics books, MIT, Google and Stanford courses, three side projects and the certificates worth getting.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/roadmap/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>How I'd learn AI before 2027</h1>
+  <p class="subtitle">The roadmap from the reel, with the detail it didn't have time for: what to read, what to build, and which certificate first. Almost everything here is free.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://web.stanford.edu/~boyd/vmls/" target="_blank" rel="noopener noreferrer">Introduction to Applied Linear Algebra</a> <span>· Boyd &amp; Vandenberghe, free PDF</span></li>
+      <li><a href="https://udlbook.github.io/udlbook/" target="_blank" rel="noopener noreferrer">Understanding Deep Learning</a> <span>· Simon Prince, free PDF</span></li>
+      <li><a href="https://www.statlearning.com/" target="_blank" rel="noopener noreferrer">An Introduction to Statistical Learning</a> <span>· James, Witten, Hastie &amp; Tibshirani, free PDF</span></li>
+      <li><a href="https://www.coursera.org/specializations/mathematics-machine-learning" target="_blank" rel="noopener noreferrer">Mathematics for Machine Learning</a> <span>· Imperial College, Coursera</span></li>
+      <li><a href="https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/about" target="_blank" rel="noopener noreferrer">Introduction to Machine Learning (6.036)</a> <span>· MIT</span></li>
+      <li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Machine Learning Crash Course</a> <span>· Google</span></li>
+      <li><a href="https://cme295.stanford.edu/" target="_blank" rel="noopener noreferrer">CME295: Transformers &amp; LLMs</a> <span>· Stanford</span></li>
+      <li><a href="https://www.claude.com/blog/four-role-based-claude-certifications" target="_blank" rel="noopener noreferrer">Claude Certified Architect</a> <span>· Anthropic</span></li>
+      <li><a href="https://www.credly.com/org/ibm-professional-certification-program/badge/ibm-certified-watsonx-generative-ai-engineer-associ" target="_blank" rel="noopener noreferrer">watsonx Generative AI Engineer</a> <span>· IBM</span></li>
+      <li><a href="https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/" target="_blank" rel="noopener noreferrer">Generative AI LLMs (NCA-GENL)</a> <span>· NVIDIA</span></li>
+    </ol>
+  </nav>
+
+  <p>The reel gives the order. This is the detail behind it: which chapters actually matter, what each ML idea means in one line, how to build each project, and which certificate to do first. Skip anything you already know.</p>
+
+  <h2>A rough 12-week plan</h2>
+  <ul class="extras">
+    <li><strong>Weeks 1–4:</strong> the maths, an hour or so a day. Code every idea in NumPy as you read it.</li>
+    <li><strong>Weeks 5–8:</strong> one ML course. Start your first project in week 5, not after the course.</li>
+    <li><strong>Weeks 9–11:</strong> the other two projects, one properly finished rather than three half done.</li>
+    <li><strong>Week 12:</strong> one certificate.</li>
+  </ul>
+  <p>It's a guide, not a deadline. If the maths takes six weeks, it takes six weeks.</p>
+
+  <h2>1. The maths</h2>
+  <p class="who">Linear algebra, deep learning and statistics</p>
+  <figure><img src="img/books.jpg" alt="Three book covers: Introduction to Applied Linear Algebra, Understanding Deep Learning, An Introduction to Statistical Learning" width="1168" height="520" loading="lazy"><figcaption>all three are free to read online</figcaption></figure>
+  <p>Don't read them cover to cover. These are the parts I'd do:</p>
+  <p><strong>Linear algebra:</strong> <a href="https://web.stanford.edu/~boyd/vmls/" target="_blank" rel="noopener noreferrer">Introduction to Applied Linear Algebra</a>, Boyd &amp; Vandenberghe. Part I (vectors) and Part II (matrices), then chapters 12–14 on least squares. Least squares is the simplest model that learns from data, so it's the bridge into machine learning.</p>
+  <p><strong>Deep learning:</strong> <a href="https://udlbook.github.io/udlbook/" target="_blank" rel="noopener noreferrer">Understanding Deep Learning</a>, Simon Prince. Chapters 1–9 take you from a single neuron through loss functions, gradients and overfitting. Then jump to chapter 12 on transformers. Each chapter has free Python notebooks: do them.</p>
+  <p><strong>Statistics:</strong> <a href="https://www.statlearning.com/" target="_blank" rel="noopener noreferrer">An Introduction to Statistical Learning</a>, James, Witten, Hastie &amp; Tibshirani. Chapters 2–6 (regression, classification, resampling, regularisation) and chapter 10 on deep learning. There's a Python edition, so you don't need to learn R.</p>
+  <p>Prefer a course? Imperial's <a href="https://www.coursera.org/specializations/mathematics-machine-learning" target="_blank" rel="noopener noreferrer">Mathematics for Machine Learning</a> covers linear algebra, multivariate calculus and PCA, and you can audit it for free.</p>
+
+  <h2>2. Machine learning principles</h2>
+  <p class="who">Training, attention and fine-tuning</p>
+  <p><strong>Training:</strong> the model makes a guess, measures how wrong it was (the loss), and gradient descent nudges every weight to be a little less wrong. Repeat that millions of times.</p>
+  <p><strong>Attention:</strong> every word looks at every other word and decides which ones matter for its meaning. It's what lets a transformer keep track of context.</p>
+  <p><strong>Fine-tuning:</strong> take a model that has already learned general patterns and train it a bit more on your own data, so it gets good at one job without starting from scratch.</p>
+  <p>You only need one course. Pick by what you want:</p>
+  <ul class="extras">
+    <li><a href="https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/about" target="_blank" rel="noopener noreferrer">Introduction to Machine Learning (6.036)</a>, MIT: if you want the theory properly.</li>
+    <li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Machine Learning Crash Course</a>, Google: if you want it quick and hands-on.</li>
+    <li><a href="https://cme295.stanford.edu/" target="_blank" rel="noopener noreferrer">CME295: Transformers &amp; Large Language Models</a>, Stanford: if you mainly care about LLMs. Lecture 5 is the one on tuning (RLHF, PPO, DPO).</li>
+  </ul>
+  <p>Then test yourself: train a tiny neural network from scratch in NumPy, no framework. If you can make the loss go down on your own, the course stuck.</p>
+
+  <h2>3. Side projects</h2>
+  <p class="who">The fun part of AI</p>
+  <div class="pair">
+    <figure><img src="img/hand-tracking.jpg" alt="Hand tracking: landmarks drawn on two open palms, labelled Open palm" width="1280" height="722" loading="lazy"><figcaption>hand tracking</figcaption></figure>
+    <figure><img src="img/object-detection.jpg" alt="Object detection: boxes labelled person and cup" width="1280" height="722" loading="lazy"><figcaption>object detection</figcaption></figure>
+  </div>
+  <figure><img src="img/mario.jpg" alt="60 AIs playing the first level of Mario at once, with counters for playing, cleared and died" width="1024" height="1072" loading="lazy"><figcaption>60 AIs learning Mario</figcaption></figure>
+  <p><strong>Hand tracking:</strong> Google's <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer" target="_blank" rel="noopener noreferrer">MediaPipe</a> gives you 21 points per hand from your webcam in real time. Start by working out which fingers are up, then make a gesture do something: change the volume, flip slides, play a game.</p>
+  <p><strong>Object detection:</strong> <a href="https://docs.ultralytics.com/" target="_blank" rel="noopener noreferrer">Ultralytics YOLO</a> models come pretrained on 80 everyday objects (people, cups, phones). Run one on your webcam first. Then fine-tune it on a few hundred labelled photos of something it doesn't know. That's section 2's fine-tuning, done for real.</p>
+  <p><strong>AIs learning Mario:</strong> <a href="https://github.com/Kautenja/gym-super-mario-bros" target="_blank" rel="noopener noreferrer">gym-super-mario-bros</a> turns the game into a Python environment. Two ways in: a population of agents where the ones that get furthest are kept and mutated (evolution), or reinforcement learning with PPO from <a href="https://stable-baselines3.readthedocs.io/" target="_blank" rel="noopener noreferrer">Stable-Baselines3</a>. It's an older package, so stick to the versions in its README.</p>
+  <p><strong>Make any project count:</strong> a GitHub repo with a README, a 20-second demo video at the top, and a line on what you'd do next. A finished project with a demo beats three that only run on your laptop.</p>
+
+  <h2>4. Certificates</h2>
+  <p class="who">They flex, but they also prove you know what you're on about</p>
+  <div class="pair">
+    <figure><img src="img/claude-certificates.jpg" alt="Claude certifications: Associate, Developer and Architect badges" width="962" height="384" loading="lazy"><figcaption>Anthropic's Claude certifications</figcaption></figure>
+    <figure><img src="img/nvidia-genl-hero.jpg" alt="NVIDIA Generative AI LLM Certification Exam page" width="1331" height="525" loading="lazy"><figcaption>NVIDIA NCA-GENL</figcaption></figure>
+  </div>
+  <p>Do them after the projects, not instead of them. A certificate says you passed a test; a project shows you can build.</p>
+  <ul class="extras">
+    <li><strong>Start with Anthropic.</strong> The courses on <a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener noreferrer">Anthropic Academy</a> are free and each gives a certificate of completion. The <a href="https://www.claude.com/blog/four-role-based-claude-certifications" target="_blank" rel="noopener noreferrer">Claude Certified Architect</a> exam itself is currently only open to companies in Anthropic's partner network.</li>
+    <li><strong>Then NVIDIA.</strong> <a href="https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/" target="_blank" rel="noopener noreferrer">NCA-GENL</a> is the best fit for this roadmap: 1 hour, 50–60 multiple-choice questions, $125, valid for two years. Sections 1 and 2 cover most of it.</li>
+    <li><strong>IBM if it fits your goal.</strong> The <a href="https://www.credly.com/org/ibm-professional-certification-program/badge/ibm-certified-watsonx-generative-ai-engineer-associ" target="_blank" rel="noopener noreferrer">watsonx Generative AI Engineer</a> exam (C1000-185) is about IBM's own watsonx tools, so it's most useful if you're aiming at companies that use them.</li>
+  </ul>
+
+  <h2>What I'd skip</h2>
+  <ul class="extras">
+    <li>Doing all three ML courses. One, properly, is enough.</li>
+    <li>Waiting to "finish" the maths before building anything.</li>
+    <li>Paying for a bootcamp before you've tried the free material above.</li>
+  </ul>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
