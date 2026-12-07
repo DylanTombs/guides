@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to keep up with AI</title>
+<meta name="description" content="The three places I keep up with AI: TLDR, X and Hacker News, and how to use each without losing your day.">
+<meta property="og:title" content="How to keep up with AI">
+<meta property="og:description" content="TLDR newsletters, the X accounts and communities worth following, and how to read Hacker News in a few minutes.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/ai/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+.logo{background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:40px 22%;margin:28px 0}
+.logo img{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<article>
+  <h1>How to keep up with AI</h1>
+  <p class="subtitle">The three places from the reel, and how I actually use each one so it takes minutes a day, not hours.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://tldr.tech/ai" target="_blank" rel="noopener noreferrer">TLDR AI</a> <span>· free daily email</span></li>
+      <li><a href="https://tldr.tech/newsletters" target="_blank" rel="noopener noreferrer">Every TLDR newsletter</a> <span>· tech, dev, fintech and more</span></li>
+      <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a> <span>· the accounts and communities below</span></li>
+      <li><a href="https://x.com/i/communities/1724390935406981529" target="_blank" rel="noopener noreferrer">Artificial Intelligence + Tech</a> <span>· X community</span></li>
+      <li><a href="https://x.com/i/communities/1838763245567369450" target="_blank" rel="noopener noreferrer">RAG and AI Agent Developers</a> <span>· X community</span></li>
+      <li><a href="https://news.ycombinator.com/" target="_blank" rel="noopener noreferrer">Hacker News</a> <span>· Y Combinator</span></li>
+      <li><a href="https://news.ycombinator.com/best" target="_blank" rel="noopener noreferrer">Hacker News: best</a> <span>· top stories of the last few days</span></li>
+    </ol>
+  </nav>
+
+  <p>You don't need ten sources. You need one email that filters the day for you, one place where things show up first, and one place where smart people argue about them. That's these three.</p>
+
+  <h2>1. TLDR</h2>
+  <p class="who">A free daily email that does the reading for you</p>
+  <figure class="logo"><img src="img/tldr.png" alt="TLDR logo" width="741" height="240"></figure>
+  <p>Each story is a headline and a few lines, so you can tell in seconds whether it's worth clicking. Over 8 million people read it, including people at Anthropic and OpenAI.</p>
+  <p>There are 14 of them. Don't sign up to all of them. Pick by what you do:</p>
+  <ul class="extras">
+    <li><a href="https://tldr.tech/ai" target="_blank" rel="noopener noreferrer"><strong>AI</strong></a>: launches, research and tools. Everyone reading this should get this one.</li>
+    <li><a href="https://tldr.tech/signup" target="_blank" rel="noopener noreferrer"><strong>Startups, Tech &amp; Programming</strong></a>: the main one, the day in tech.</li>
+    <li><a href="https://tldr.tech/dev" target="_blank" rel="noopener noreferrer"><strong>Dev</strong></a>: if you code. Tools and deep dives on web development.</li>
+    <li><a href="https://tldr.tech/fintech" target="_blank" rel="noopener noreferrer"><strong>Fintech</strong></a>: if you're into finance and markets.</li>
+    <li><a href="https://tldr.tech/founders" target="_blank" rel="noopener noreferrer"><strong>Founders</strong></a>: if you're building something.</li>
+  </ul>
+  <p>The rest (InfoSec, Product, DevOps, Design, Marketing, Crypto, IT, Data, Hardware) are on <a href="https://tldr.tech/newsletters" target="_blank" rel="noopener noreferrer">the newsletters page</a>. Two is plenty. Read them with your first coffee and you're done.</p>
+
+  <h2>2. X</h2>
+  <p class="who">Where things show up first</p>
+  <figure><img src="img/juice.jpg" alt="A frame from the Juice-1 launch video: the juice logo and an orange sphere" width="1120" height="636" loading="lazy"><figcaption>Juice-1 was on X before anywhere else</figcaption></figure>
+  <p>New models and tools are usually announced on X by the people who made them, hours or days before an article gets written. Doomscrolling is fine here, as long as your feed is the right feed.</p>
+  <p><strong>Fix your feed first.</strong> X shows you more of what you engage with. Follow a handful of good accounts, like and reply to AI posts, and tap "Not interested" on everything else. Within a few days the For You tab turns into an AI feed.</p>
+  <p><strong>Accounts worth following</strong> (all from my own feed):</p>
+  <ul class="extras">
+    <li><a href="https://x.com/rohanpaul_ai" target="_blank" rel="noopener noreferrer">Rohan Paul</a>: new papers, explained, all day.</li>
+    <li><a href="https://x.com/omarsar0" target="_blank" rel="noopener noreferrer">elvis</a> and <a href="https://x.com/dair_ai" target="_blank" rel="noopener noreferrer">DAIR.AI</a>: research papers and AI engineering.</li>
+    <li><a href="https://x.com/skirano" target="_blank" rel="noopener noreferrer">Pietro Schirano</a>: the person behind Juice.</li>
+    <li><a href="https://x.com/sundarpichai" target="_blank" rel="noopener noreferrer">Sundar Pichai</a> and <a href="https://x.com/satyanadella" target="_blank" rel="noopener noreferrer">Satya Nadella</a>: Google and Microsoft news, straight from the CEOs.</li>
+  </ul>
+  <p><strong>Communities worth joining.</strong> The first two are the ones I'm in:</p>
+  <ul class="extras">
+    <li><a href="https://x.com/i/communities/1724390935406981529" target="_blank" rel="noopener noreferrer">Artificial Intelligence + Tech</a> (17.5K members): the general one. New models, tools and papers, posted and argued about all day.</li>
+    <li><a href="https://x.com/i/communities/1838763245567369450" target="_blank" rel="noopener noreferrer">RAG and AI Agent Developers</a> (24K): for building with AI: retrieval, agents and how people actually wire them up.</li>
+    <li><a href="https://x.com/i/communities/1601841656147345410" target="_blank" rel="noopener noreferrer">Generative AI</a> (257K): the biggest AI community on X. Busier and noisier, but nothing gets past it.</li>
+    <li><a href="https://x.com/i/communities/1508750875442954242" target="_blank" rel="noopener noreferrer">1337: AI, Python, Data</a> (42K): the coding side: Python, data and ML projects.</li>
+    <li><a href="https://x.com/i/communities/1760409305298174098" target="_blank" rel="noopener noreferrer">Machine Learning</a> (24.8K): more research and model talk than product news.</li>
+  </ul>
+
+  <h2>3. Hacker News</h2>
+  <p class="who">Y Combinator's own news site</p>
+  <figure><img src="img/hacker-news.jpg" alt="The Hacker News front page" width="1179" height="680" loading="lazy"><figcaption>the front page</figcaption></figure>
+  <p>Run by Y Combinator, the startup accelerator behind Airbnb, DoorDash and Stripe. Anyone can post a link, and the community votes on it, so the front page is what people who build things think matters today. The comments are often better than the article.</p>
+  <ul class="extras">
+    <li><strong>No time?</strong> <a href="https://news.ycombinator.com/best" target="_blank" rel="noopener noreferrer">/best</a> shows the highest-voted stories from the last few days.</li>
+    <li><strong>Missed a day?</strong> <a href="https://news.ycombinator.com/front" target="_blank" rel="noopener noreferrer">/front</a> shows any past day's front page.</li>
+    <li><strong>Only the big stories:</strong> <a href="https://hnrss.org/frontpage?points=100" target="_blank" rel="noopener noreferrer">hnrss.org</a> gives you a feed of front-page stories over 100 points, for any RSS reader.</li>
+    <li><strong>Read the top comment first.</strong> It usually tells you if the headline is overhyped.</li>
+  </ul>
+
+  <h2>What I'd skip</h2>
+  <ul class="extras">
+    <li>Signing up to every newsletter. You'll stop opening all of them.</li>
+    <li>Following news accounts that repost the same story ten times. Follow the people who make things.</li>
+    <li>Reading every article. Headlines plus the top comment cover most days.</li>
+  </ul>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
