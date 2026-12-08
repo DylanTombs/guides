@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 free resources to get cracked at frontend</title>
+<meta name="description" content="The five free resources from the reel: Harvard's CS50 Web, roadmap.sh, freeCodeCamp, Josh Comeau and Frontend Mentor, and what to actually do with each.">
+<meta property="og:title" content="5 free resources to get cracked at frontend">
+<meta property="og:description" content="Harvard's CS50 Web, roadmap.sh, freeCodeCamp, Josh Comeau and Frontend Mentor: which parts to do, in what order, and what to skip.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/frontend/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>5 free resources to get cracked at frontend</h1>
+  <p class="subtitle">The five from the reel, which parts of each are worth your time, and the order I'd do them in.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://cs50.harvard.edu/web/" target="_blank" rel="noopener noreferrer">Harvard's CS50 Web</a> <span>· free course</span></li>
+      <li><a href="https://roadmap.sh/frontend" target="_blank" rel="noopener noreferrer">roadmap.sh/frontend</a> <span>· the map of what to learn</span></li>
+      <li><a href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener noreferrer">freeCodeCamp</a> <span>· free lessons in the browser</span></li>
+      <li><a href="https://www.joshwcomeau.com/" target="_blank" rel="noopener noreferrer">Josh Comeau</a> <span>· interactive CSS guides</span></li>
+      <li><a href="https://www.frontendmentor.io/challenges" target="_blank" rel="noopener noreferrer">Frontend Mentor</a> <span>· real designs to build</span></li>
+    </ol>
+  </nav>
+
+  <p>Being bad at frontend is rarely about not knowing enough. It's usually not knowing what to learn next, and never building anything from a real design. These five cover both: one course, one map, one place to practise, one person who makes CSS click, and one place to build.</p>
+
+  <h2>1. Harvard's CS50 Web</h2>
+  <p class="who">CS50's Web Programming with Python and JavaScript</p>
+  <figure><img src="img/cs50.jpg" alt="A CS50 Web lecture: the lecturer on stage next to a screen reading Web Programming" width="1080" height="488" loading="lazy"><figcaption>week 0, HTML and CSS</figcaption></figure>
+  <p>Nine weeks of Harvard lectures, free on their own site. You don't need to enrol, and you only pay if you want a certificate through edX. It expects you to have done CS50x or a bit of programming before.</p>
+  <p>For frontend you don't need all of it. Do these weeks:</p>
+  <ul class="extras">
+    <li><strong>Week 0: HTML, CSS.</strong> The foundation. Watch it even if you think you know it.</li>
+    <li><strong>Week 1: Git.</strong> Short, and you'll need it for everything else.</li>
+    <li><strong>Week 5: JavaScript.</strong> The DOM, events and fetching data.</li>
+    <li><strong>Week 6: User Interfaces.</strong> Single-page apps, animation and React.</li>
+  </ul>
+  <p>Weeks 2 to 4 (Python, Django, SQL) are the backend. Come back to them if you want to go full stack. The lectures are long, so watch at 1.5x and pause to type the code yourself, not just watch it.</p>
+  <p>The part that matters is the projects. Project 0 has you rebuild Google's search page in plain HTML and CSS, which is a perfect first build.</p>
+  <p class="go"><a href="https://cs50.harvard.edu/web/" target="_blank" rel="noopener noreferrer">Start CS50 Web →</a></p>
+
+  <h2>2. roadmap.sh</h2>
+  <p class="who">The whole of frontend on one page</p>
+  <figure><img src="img/roadmap.jpg" alt="Part of the roadmap.sh frontend roadmap: Learn a Framework, AI Assisted Coding, Agents, MCP" width="1080" height="608" loading="lazy"><figcaption>it even has a section on AI-assisted coding now</figcaption></figure>
+  <p>A map of everything a frontend developer is expected to know, in order: HTML, CSS and JavaScript first, then Git, a framework, testing, performance and TypeScript. Click any box and it gives you a short explanation and free links to learn it.</p>
+  <p>Use it as your checklist, not your course. Make an account and tick boxes off as you go so you can see where your gaps are. Pick one framework (React is the safe bet) and ignore the rest until you need them.</p>
+  <p>It also has a <a href="https://roadmap.sh/frontend/projects" target="_blank" rel="noopener noreferrer">frontend projects page</a> that goes from beginner to advanced: a single-page CV, a portfolio, testimonial cards, tabs, an accordion, flash cards. Good small builds between bigger ones.</p>
+  <p class="go"><a href="https://roadmap.sh/frontend" target="_blank" rel="noopener noreferrer">Open the roadmap →</a></p>
+
+  <h2>3. freeCodeCamp</h2>
+  <p class="who">Learn by typing, in the browser</p>
+  <p>A non-profit, and everything on it is free, certificates included. Each lesson is a tiny step: you read one line, change the code, and the preview updates next to it. That's what makes it good for CSS, because you see what every property does the second you type it.</p>
+  <p>Start with the <strong>Responsive Web Design</strong> part of the curriculum. The Flexbox and Grid workshops are the ones to do properly (that's the one in the reel, where the boxes light up as you go). If you only do one thing on this page this week, make it those two.</p>
+  <p>Don't just grind lessons, though. When it asks you to build a certification project, do it without looking anything up first. That's where you find out what you actually learnt.</p>
+  <p class="go"><a href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener noreferrer">Go to freeCodeCamp →</a></p>
+
+  <h2>4. Josh Comeau</h2>
+  <p class="who">The guy who makes CSS finally make sense</p>
+  <figure><img src="img/comeau.jpg" alt="Josh Comeau's Popular Content list with Flexbox, Center a Div and CSS Grid highlighted" width="1080" height="608" loading="lazy"><figcaption>the three to read first</figcaption></figure>
+  <p>His blog posts are interactive: sliders and live demos inside the article, so you move something and watch the layout change. Most CSS tutorials tell you what a property does. His show you why.</p>
+  <p>Read these three, in this order:</p>
+  <ul class="extras">
+    <li><a href="https://www.joshwcomeau.com/css/interactive-guide-to-flexbox/" target="_blank" rel="noopener noreferrer"><strong>An Interactive Guide to Flexbox</strong></a>: the one everyone gets wrong, explained properly.</li>
+    <li><a href="https://www.joshwcomeau.com/css/center-a-div/" target="_blank" rel="noopener noreferrer"><strong>How To Center a Div</strong></a>: the meme, actually solved.</li>
+    <li><a href="https://www.joshwcomeau.com/css/interactive-guide-to-grid/" target="_blank" rel="noopener noreferrer"><strong>An Interactive Guide to CSS Grid</strong></a>: for whole page layouts.</li>
+  </ul>
+  <p>Then grab <a href="https://www.joshwcomeau.com/css/custom-css-reset/" target="_blank" rel="noopener noreferrer">A Modern CSS Reset</a> and paste it at the top of every project. His courses (CSS for JS Developers, The Joy of React) are paid. The blog is free and is plenty to start.</p>
+  <p class="go"><a href="https://www.joshwcomeau.com/" target="_blank" rel="noopener noreferrer">Read Josh Comeau →</a></p>
+
+  <h2>5. Frontend Mentor</h2>
+  <p class="who">Real designs to build, like you'd get at a job</p>
+  <p>This is where you stop following tutorials. You get a design and the assets, and you build it to match. Then you post your solution and other people review it. Over 130 challenges, tagged newbie, junior, intermediate, advanced and guru.</p>
+  <p>Filter for the ones marked <strong>Free</strong>. You don't need Pro: it adds Figma files, AI code review and premium projects, but the free ones come with a design image, and matching from an image is the more useful skill anyway.</p>
+  <p><strong>Build by hand first, then with AI.</strong> Do each one yourself, then ask an AI to rebuild it and compare the two. You'll learn more from the differences than from either version.</p>
+  <p>Three or four of these, done well, are a better portfolio than any course certificate.</p>
+  <p class="go"><a href="https://www.frontendmentor.io/challenges" target="_blank" rel="noopener noreferrer">Browse the challenges →</a></p>
+
+  <h2>The order I'd do it in</h2>
+  <ul class="extras">
+    <li><strong>Week 1:</strong> CS50 Web weeks 0 and 1, and build Project 0. Open roadmap.sh and tick off what you've done.</li>
+    <li><strong>Week 2:</strong> freeCodeCamp's Flexbox and Grid workshops, with Josh's three guides open next to them.</li>
+    <li><strong>Week 3:</strong> CS50 Web weeks 5 and 6 for JavaScript, plus two newbie challenges on Frontend Mentor.</li>
+    <li><strong>After that:</strong> one Frontend Mentor challenge a week, a level harder each time. Use roadmap.sh to pick what to learn when you get stuck.</li>
+  </ul>
+
+  <h2>What I'd skip</h2>
+  <ul class="extras">
+    <li>Learning three frameworks. Get good at one.</li>
+    <li>Paying for a course before you've finished the free ones.</li>
+    <li>Watching tutorials without building. If your hands aren't on the keyboard, you're not learning CSS.</li>
+  </ul>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
