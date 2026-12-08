@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 free resources to get cracked at Java</title>
+<meta name="description" content="The five free resources from the reel: Bro Code's Java course, a fluid simulation project, the Java Visualizer, RyiSnow's 2D game series and Helsinki's Java MOOC, and what to actually do with each.">
+<meta property="og:title" content="5 free resources to get cracked at Java">
+<meta property="og:description" content="Bro Code, a fluid simulation to build, the Java Visualizer, RyiSnow's 2D game series and the Helsinki MOOC: which parts to do, in what order, and what to skip.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/java/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>5 free resources to get cracked at Java</h1>
+  <p class="subtitle">The five from the reel, what to actually do with each one, and the order I'd do them in.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://www.youtube.com/watch?v=xTtL8E4LzTQ" target="_blank" rel="noopener noreferrer">Bro Code's Java Full Course</a> <span>· 12-hour video</span></li>
+      <li><a href="https://www.youtube.com/watch?v=rSKMYc1CQHE" target="_blank" rel="noopener noreferrer">Fluid simulation project</a> <span>· a real thing to build</span></li>
+      <li><a href="https://pythontutor.com/java.html" target="_blank" rel="noopener noreferrer">Java Visualizer</a> <span>· watch your code run</span></li>
+      <li><a href="https://www.youtube.com/playlist?list=PL_QPQmz5C6WUF-pOQDsbsKbaBZqXj4qSq" target="_blank" rel="noopener noreferrer">RyiSnow's How to Make a 2D Game in Java</a> <span>· build a full game</span></li>
+      <li><a href="https://java-programming.mooc.fi/" target="_blank" rel="noopener noreferrer">University of Helsinki's Java MOOC</a> <span>· free course with marked exercises</span></li>
+    </ol>
+  </nav>
+
+  <p>Most people who are bad at Java aren't missing syntax. They've watched someone else write it, never written much themselves, and objects and references still feel like magic. These five fix that: one course to learn from, one to practise with, one tool that shows you what your code is doing, and two things to build.</p>
+
+  <h2>1. Bro Code's Java Full Course</h2>
+  <p class="who">Java Full Course for free ☕</p>
+  <p>One 12-hour video, split into chapters. Almost every chapter ends with a small program: a mad libs game, a shopping cart, a compound interest calculator, a temperature converter, a calculator. That's why it works. You're building something every 15 minutes, not just reading slides.</p>
+  <p>How to use it:</p>
+  <ul class="extras">
+    <li><strong>Don't watch it start to finish.</strong> Use the chapters. Do one or two a day.</li>
+    <li><strong>Type every program yourself</strong>, in your own editor, with the video paused. IntelliJ IDEA or VS Code with the Java extensions, either is fine.</li>
+    <li><strong>Do the little projects before he does.</strong> When a chapter says calculator, pause, try it, then watch his version.</li>
+  </ul>
+  <p>The chapters that matter most for a uni module are the object-oriented ones: classes, constructors, inheritance, interfaces, then exceptions and collections like ArrayList and HashMap. If your exam is soon, go there first.</p>
+  <p class="go"><a href="https://www.youtube.com/watch?v=xTtL8E4LzTQ" target="_blank" rel="noopener noreferrer">Watch Bro Code's course →</a></p>
+
+  <h2>2. Build a fluid simulation</h2>
+  <p class="who">A project that looks impressive and teaches you real Java</p>
+  <figure><img src="img/fluid.jpg" alt="A particle fluid simulation: black particles over a red and blue density field" width="1080" height="608" loading="lazy"><figcaption>Sebastian Lague's particle fluid simulation</figcaption></figure>
+  <p>The clip in the reel is from Sebastian Lague's <a href="https://www.youtube.com/watch?v=rSKMYc1CQHE" target="_blank" rel="noopener noreferrer">Coding Adventure: Simulating Fluids</a>. He builds it in Unity, so his code isn't Java. That's the point: you watch how it works, then rebuild it in Java yourself. Following along without being able to copy-paste is where you actually learn.</p>
+  <p>There are two ways to do it:</p>
+  <ul class="extras">
+    <li><strong>Easier: a grid fluid.</strong> Matthias Müller's <a href="https://matthias-research.github.io/pages/tenMinutePhysics/17-fluidSim.html" target="_blank" rel="noopener noreferrer">How to write an Eulerian Fluid Simulator with 200 lines of code</a> (<a href="https://youtu.be/iKAVRgIrUOU" target="_blank" rel="noopener noreferrer">video</a>, <a href="https://github.com/matthias-research/pages/blob/master/tenMinutePhysics/17-fluidSim.html" target="_blank" rel="noopener noreferrer">code</a>). It's about 200 lines of JavaScript. Porting it to Java is mostly adding types and drawing each frame into a window.</li>
+    <li><strong>Harder: particles, like the reel.</strong> Follow Sebastian's video. Start with one ball falling and bouncing in a box, then hundreds, then add density and pressure so they push each other apart.</li>
+  </ul>
+  <p>Either way, you'll use arrays, classes, loops and a game loop properly, and you end up with something you can screen-record for a portfolio. The window and game loop from RyiSnow's first two videos (number 4 below) work fine for this.</p>
+  <p class="go"><a href="https://www.youtube.com/watch?v=rSKMYc1CQHE" target="_blank" rel="noopener noreferrer">Watch Simulating Fluids →</a></p>
+
+  <h2>3. Java Visualizer</h2>
+  <p class="who">See every object and reference while your code runs</p>
+  <figure><img src="img/visualizer.jpg" alt="Python Tutor's Java visualizer: a linked list program on the left, five Node objects linked by arrows on the right" width="1080" height="512" loading="lazy"><figcaption>a linked list, built one node at a time</figcaption></figure>
+  <p>Python Tutor does Java too. Paste your code in, click Visualize, then step forwards and backwards one line at a time. On the right it draws every variable, every object and an arrow for every reference. It runs modern Java, not just Java 8.</p>
+  <p>This is the fix for the bit everyone gets stuck on: what a reference actually is. Use it when:</p>
+  <ul class="extras">
+    <li>you don't get why changing one object changed another variable too (two arrows, one object),</li>
+    <li>you're doing linked lists, trees or recursion and lose track of what points where,</li>
+    <li>your code gives the wrong answer and you can't see why. Step through until the drawing stops matching what you expected.</li>
+  </ul>
+  <p>Keep programs short (it stops after about 10 seconds of running) and hard-code your test values instead of reading input.</p>
+  <p class="go"><a href="https://pythontutor.com/java.html" target="_blank" rel="noopener noreferrer">Open the Java Visualizer →</a></p>
+
+  <h2>4. RyiSnow's How to Make a 2D Game in Java</h2>
+  <p class="who">A full pixel adventure game in plain Java, no engine</p>
+  <figure><img src="img/ryisnow.jpg" alt="RyiSnow's How to Make a 2D Game in Java playlist on YouTube: 68 videos, starting with The Mechanism of 2D Games, Game Loop and Key Input, Player Sprites" width="1080" height="608" loading="lazy"><figcaption>68 videos, from an empty window to a finished game</figcaption></figure>
+  <p>A YouTube series that builds a whole top-down adventure game in Java, from an empty window to the ending cutscene. No game engine and no libraries, so you see how everything works: the game loop, key input, sprites, tiles, collision, sound, UI, NPCs.</p>
+  <p>You don't need all 68 videos. Part 1 (The Mechanism of 2D Games, 18 minutes) to roughly part 10 gets you a character walking around a tiled map with collision. That alone is a solid first project. Keep going if you're enjoying it.</p>
+  <p>To make it yours instead of a copy: change the map, draw your own sprites, add one mechanic he doesn't have. That's the version worth putting on GitHub.</p>
+  <p class="go"><a href="https://www.youtube.com/playlist?list=PL_QPQmz5C6WUF-pOQDsbsKbaBZqXj4qSq" target="_blank" rel="noopener noreferrer">Start the series →</a></p>
+
+  <h2>5. University of Helsinki's Java Programming MOOC</h2>
+  <p class="who">The free course with hundreds of auto-marked exercises</p>
+  <p>The one people on r/learnjava point beginners to. It's split into two courses: Java Programming I (parts 1 to 7) and Java Programming II (parts 8 to 14). Anyone can do it, no previous programming needed, and you don't have to register.</p>
+  <p>What makes it good is the exercises. You do them in a real editor and they're checked automatically by Helsinki's Test My Code tool, so you know straight away if your code actually works. Each part takes around 5 to 20 hours.</p>
+  <p>One thing to know: it's now a legacy course. The content isn't updated any more and you can't get university credits or sit the exam. It's still free, it still works, and the Java in it is the same Java your module teaches.</p>
+  <p>Part 1 starts at printing and reading input, so don't skip it even if you've done some Java. The exercises get hard fast.</p>
+  <p class="go"><a href="https://java-programming.mooc.fi/" target="_blank" rel="noopener noreferrer">Start the MOOC →</a></p>
+
+  <h2>The order I'd do it in</h2>
+  <ul class="extras">
+    <li><strong>Weeks 1 to 3:</strong> the Helsinki MOOC is the backbone, about a part a week. When a topic doesn't click, watch Bro Code's chapter on it.</li>
+    <li><strong>Whenever objects confuse you:</strong> paste the code into the Java Visualizer and step through it.</li>
+    <li><strong>After part 7:</strong> RyiSnow's series up to about part 10. Then change it so it's your game.</li>
+    <li><strong>After that:</strong> the fluid simulation. Grid version first, particles if you want the one from the reel.</li>
+  </ul>
+
+  <h2>What I'd skip</h2>
+  <ul class="extras">
+    <li>Paying for a course before you've finished the free ones.</li>
+    <li>Watching 12 hours of tutorial without writing anything. Pause and type.</li>
+    <li>Copying a project line by line and calling it yours. Change something.</li>
+  </ul>
+
+  <h2>Extras</h2>
+  <ul class="extras">
+    <li>The book in the reel's hook is Herbert Schildt's <strong>Java: A Beginner's Guide</strong> (9th edition). Good if you learn better from a book. It isn't free.</li>
+  </ul>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
