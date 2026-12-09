@@ -6,6 +6,7 @@ Resource lists from my reels. If you commented a keyword and I sent you a link, 
 guides/
 ├── ai/         how to keep up with AI               dec 2026
 ├── frontend/   5 free resources for frontend        dec 2026
+├── gifts/      4 Christmas gifts for tech lovers      dec 2026
 ├── java/       5 free resources for Java            dec 2026
 ├── maths/      5 modules to become an ML engineer   dec 2026
 ├── ml/         3 ML videos instead of doomscrolling  dec 2026
@@ -18,6 +19,7 @@ guides/
 
 - **ai**: [read it here](ai/README.md) or [open the web version](https://dylantombs.github.io/guides/ai/)
 - **frontend**: [read it here](frontend/README.md) or [open the web version](https://dylantombs.github.io/guides/frontend/)
+- **gifts**: [read it here](gifts/README.md) or [open the web version](https://dylantombs.github.io/guides/gifts/)
 - **java**: [read it here](java/README.md) or [open the web version](https://dylantombs.github.io/guides/java/)
 - **maths**: [read it here](maths/README.md) or [open the web version](https://dylantombs.github.io/guides/maths/)
 - **ml**: [read it here](ml/README.md) or [open the web version](https://dylantombs.github.io/guides/ml/)
@@ -27,4 +29,4 @@ guides/
 - **rust**: [read it here](rust/README.md) or [open the web version](https://dylantombs.github.io/guides/rust/)
 - **startup**: [read it here](startup/README.md) or [open the web version](https://dylantombs.github.io/guides/startup/)
 
-Everything linked is free. If a link is dead or you know something better, open an issue.
+Everything linked is free (the gifts guide is the one exception: it links shops). If a link is dead or you know something better, open an issue.
