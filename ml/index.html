@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3 ML videos to watch instead of doomscrolling</title>
+<meta name="description" content="The three machine learning videos from the reel: Codist's 27-minute overview, Welch Labs on ResNet, and NeuralNine's full PyTorch project, with which parts to watch and how to make the last one your own.">
+<meta property="og:title" content="3 ML videos to watch instead of doomscrolling">
+<meta property="og:description" content="Codist, Welch Labs and NeuralNine: which chapters to watch, what each one teaches you, and how to turn the PyTorch project into your own.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/ml/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>3 ML videos to watch instead of doomscrolling</h1>
+  <p class="subtitle">The three from the reel, which parts to watch, and how to turn the last one into a project of your own.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://www.youtube.com/watch?v=w073xC1JBos" target="_blank" rel="noopener noreferrer">Machine Learning Explained in 27 Minutes</a> <span>· Codist · 28 min</span></li>
+      <li><a href="https://www.youtube.com/watch?v=QgH9sr7G13Q" target="_blank" rel="noopener noreferrer">The most cited paper of the century is a brilliant hack</a> <span>· Welch Labs · 35 min</span></li>
+      <li><a href="https://www.youtube.com/watch?v=Gx_I2y3L8is" target="_blank" rel="noopener noreferrer">Full Machine Learning Project: Train &amp; Deploy a Pneumonia Classifier in PyTorch</a> <span>· NeuralNine · 1 h 12 min</span></li>
+    </ol>
+  </nav>
+
+  <p>About two hours and fifteen minutes in total. The first gives you the map of machine learning, the second goes deep on one idea that every modern model uses, and the third has you build and ship a real model. Watch them in that order.</p>
+
+  <h2>1. Machine Learning Explained in 27 Minutes</h2>
+  <p class="who">Codist · the whole field in one sitting</p>
+  <figure><img src="img/codist.jpg" alt="K-means clustering animation: points grouped into three coloured clusters around their centres" width="1080" height="604" loading="lazy"><figcaption>k-means clustering, one of 31 topics</figcaption></figure>
+  <p>Everything from what a dataset is to AI agents, one short animated chapter per idea: loss functions, gradient descent, overfitting, decision trees and random forests, clustering and PCA, neural networks and backpropagation, CNNs, transformers, LLMs, RLHF, diffusion, LoRA and RAG.</p>
+  <p>How to use it:</p>
+  <ul class="extras">
+    <li><strong>Watch it once straight through</strong> to get the map. Don't stop to understand everything.</li>
+    <li><strong>Then use the chapters as a checklist.</strong> Any chapter you couldn't explain to a friend is the next thing to learn properly.</li>
+    <li>The sponsor segment runs from 4:17 to 5:31.</li>
+  </ul>
+  <p>If you only have ten minutes, watch 2:49 to 7:32 (models, loss functions, gradient descent). Everything later in the video is built on that loop.</p>
+  <p class="go"><a href="https://www.youtube.com/watch?v=w073xC1JBos" target="_blank" rel="noopener noreferrer">Watch Codist's video →</a></p>
+
+  <h2>2. The most cited paper of the century is a brilliant hack</h2>
+  <p class="who">Welch Labs · why deep networks stopped training, and the fix</p>
+  <figure><img src="img/welch.jpg" alt="A 3D visualisation of data flowing through the layers of a deep neural network, with a probability chart on the right" width="1080" height="606" loading="lazy"><figcaption>tracing data through a deep network</figcaption></figure>
+  <p>The story of ResNet. In 2025 Nature counted the most-cited papers of the 21st century, and the top one was Kaiming He's "Deep Residual Learning for Image Recognition". The video shows why: past a certain depth, adding layers made networks worse, not better. ResNet's fix was to let each layer add a small change to its input instead of replacing it. That one idea is why very deep networks train at all.</p>
+  <p>It's worth your time for two reasons:</p>
+  <ul class="extras">
+    <li><strong>You see training, not just hear about it.</strong> The loss landscape section (13:20) is the clearest picture you'll find of what gradient descent is actually walking down.</li>
+    <li><strong>It links to the models you use.</strong> The residual stream section (25:16) shows that every transformer, including the ones behind ChatGPT and Claude, is built on the same skip connections.</li>
+  </ul>
+  <p>Watch the first 21 minutes for ResNet itself, then 23:45 onwards for what it means for transformers. The sponsor runs from 21:22 to 23:45.</p>
+  <p class="go"><a href="https://www.youtube.com/watch?v=QgH9sr7G13Q" target="_blank" rel="noopener noreferrer">Watch Welch Labs' video →</a></p>
+
+  <h2>3. Full Machine Learning Project: Train &amp; Deploy a Pneumonia Classifier in PyTorch</h2>
+  <p class="who">NeuralNine · from a folder of X-rays to a working web app</p>
+  <figure><img src="img/neuralnine.jpg" alt="Python code for a PyTorch Dataset class that loads chest X-ray images from NORMAL and PNEUMONIA folders" width="1080" height="604" loading="lazy"><figcaption>the dataset class, from the training section</figcaption></figure>
+  <p>The one you build. He takes chest X-rays sorted into NORMAL and PNEUMONIA folders, writes a PyTorch dataset for them, fine-tunes a pretrained ResNet-18 (the network from video 2) to tell the two apart, trains it on a cloud GPU, wraps it in Docker as a serverless endpoint, then builds a small Flask web app where you upload an image and get a prediction.</p>
+  <p>That last part is what most tutorials skip. Training a model is half a project; something people can actually use is the whole thing.</p>
+  <p>How to use it:</p>
+  <ul class="extras">
+    <li><strong>Type along, don't watch.</strong> The training logic (4:01 to 25:38) is the part to understand line by line.</li>
+    <li><strong>You don't need to pay for a GPU.</strong> He trains on RunPod, which is paid. Free GPUs on Google Colab or Kaggle notebooks are enough for a ResNet-18 on this dataset.</li>
+    <li><strong>Deploying for free:</strong> instead of the serverless endpoint, put the model in a Gradio app on Hugging Face Spaces, which has a free CPU tier. Same idea, no bill.</li>
+    <li><strong>Make it yours.</strong> Swap in a different image dataset (skin lesions, plant diseases, anything with folders of labelled images), change the model, and write up what accuracy you got. That's the version worth putting on GitHub and your CV.</li>
+  </ul>
+  <p>If PyTorch is completely new to you, watch NeuralNine's <a href="https://www.youtube.com/watch?v=uq7sbUlIDR8" target="_blank" rel="noopener noreferrer">PyTorch Crash Course</a> (32 min) first.</p>
+  <p class="go"><a href="https://www.youtube.com/watch?v=Gx_I2y3L8is" target="_blank" rel="noopener noreferrer">Watch NeuralNine's project →</a></p>
+
+  <h2>The order I'd do it in</h2>
+  <ul class="extras">
+    <li><strong>Day 1:</strong> Codist straight through. Note every chapter you couldn't explain.</li>
+    <li><strong>Day 2:</strong> Welch Labs. Then go back to Codist's gradient descent and neural network chapters. They'll make more sense now.</li>
+    <li><strong>Days 3 to 7:</strong> NeuralNine's project, typed out, trained on a free GPU.</li>
+    <li><strong>After that:</strong> redo the project on your own dataset and deploy it.</li>
+  </ul>
+
+  <h2>What I'd skip</h2>
+  <ul class="extras">
+    <li>Paying for cloud GPUs before you've hit the limits of the free ones.</li>
+    <li>Watching the project video without coding along.</li>
+    <li>Trying to master every chapter of the overview before building anything.</li>
+  </ul>
+
+  <h2>Extras</h2>
+  <ul class="extras">
+    <li>The paper itself: <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener noreferrer">Deep Residual Learning for Image Recognition</a> (He et al., 2015). Read it after video 2; it's short and readable.</li>
+  </ul>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
