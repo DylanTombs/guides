@@ -10,6 +10,7 @@ guides/
 ├── java/       5 free resources for Java            dec 2026
 ├── maths/      5 modules to become an ML engineer   dec 2026
 ├── ml/         3 ML videos instead of doomscrolling  dec 2026
+├── papers/     3 AI papers to read before 2027      dec 2026
 ├── projects/   3 projects to become an AI engineer   nov 2026
 ├── python/     how I'd learn Python from scratch     dec 2026
 ├── roadmap/    how I'd learn AI before 2027          dec 2026
@@ -23,6 +24,7 @@ guides/
 - **java**: [read it here](java/README.md) or [open the web version](https://dylantombs.github.io/guides/java/)
 - **maths**: [read it here](maths/README.md) or [open the web version](https://dylantombs.github.io/guides/maths/)
 - **ml**: [read it here](ml/README.md) or [open the web version](https://dylantombs.github.io/guides/ml/)
+- **papers**: [read it here](papers/README.md) or [open the web version](https://dylantombs.github.io/guides/papers/)
 - **projects**: [read it here](projects/README.md) or [open the web version](https://dylantombs.github.io/guides/projects/)
 - **python**: [read it here](python/README.md) or [open the web version](https://dylantombs.github.io/guides/python/)
 - **roadmap**: [read it here](roadmap/README.md) or [open the web version](https://dylantombs.github.io/guides/roadmap/)
