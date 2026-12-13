@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 free resources to get cracked at C++</title>
+<meta name="description" content="The five free resources from the reel: The Cherno's C++ series, simulating atoms in C++, MIT's Introduction to C++, coding Minecraft in a week and learncpp.com, and what to actually do with each.">
+<meta property="og:title" content="5 free resources to get cracked at C++">
+<meta property="og:description" content="The Cherno, an atom simulation to build, MIT's lecture notes, Minecraft in a week and learncpp: which parts to do, in what order, and what to skip.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/cpp/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>5 free resources to get cracked at C++</h1>
+  <p class="subtitle">The five from the reel, what to actually do with each one, and the order I'd do them in.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb" target="_blank" rel="noopener noreferrer">The Cherno's C++ series</a> <span>· 115 videos</span></li>
+      <li><a href="https://www.youtube.com/watch?v=OSAOh4L41Wg" target="_blank" rel="noopener noreferrer">Simulating Atoms in C++</a> <span>· a project to rebuild</span></li>
+      <li><a href="https://ocw.mit.edu/courses/6-096-introduction-to-c-january-iap-2011/" target="_blank" rel="noopener noreferrer">MIT's Introduction to C++ (6.096)</a> <span>· lecture notes + problem sets</span></li>
+      <li><a href="https://www.youtube.com/watch?v=Xq3isov6mZ8" target="_blank" rel="noopener noreferrer">Coding Minecraft in One Week</a> <span>· a game in C++ and OpenGL</span></li>
+      <li><a href="https://www.learncpp.com/" target="_blank" rel="noopener noreferrer">learncpp.com</a> <span>· free course, a quiz every chapter</span></li>
+    </ol>
+  </nav>
+
+  <figure><img src="img/hero.jpg" alt="The C++ logo between C++ code on the left and a glowing purple electron orbital on the right" width="1280" height="720"><figcaption>from kavan's <a href="https://www.youtube.com/watch?v=OSAOh4L41Wg" target="_blank" rel="noopener noreferrer">Simulating Atoms in C++</a></figcaption></figure>
+
+  <p>C++ feels hard for different reasons than other languages. The syntax isn't the problem. It's that you're suddenly dealing with memory, pointers, a compiler and a linker, and error messages that are a page long. These five cover that from both ends: two places to actually learn it properly, one to watch, and two projects that show what it's for.</p>
+
+  <h2>1. The Cherno's C++ series</h2>
+  <p class="who">115 free videos, from "how C++ works" to move semantics</p>
+  <p>Yan Chernikov builds game engines in C++, and this playlist is the one people point to when you ask for a C++ YouTube course. Most videos are 10 to 20 minutes on one topic, and he explains what's going on underneath, not just the syntax.</p>
+  <p>How to use it:</p>
+  <ul class="extras">
+    <li><strong>Watch the early ones in order.</strong> How C++ works, how the compiler works, how the linker works. Those three explain most of the confusing errors you'll hit later.</li>
+    <li><strong>Then treat it as a lookup.</strong> Stuck on pointers, references, classes or templates? Watch that one video, then go back to writing code.</li>
+    <li><strong>Type what he types.</strong> Pause, write it yourself, break it on purpose, see what the error says.</li>
+  </ul>
+  <p class="go"><a href="https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb" target="_blank" rel="noopener noreferrer">Start the series →</a></p>
+
+  <h2>2. Simulating Atoms in C++</h2>
+  <p class="who">kavan's 14-minute video, with the code on GitHub</p>
+  <figure><img src="img/atoms.jpg" alt="A glowing blue cloud of particles in rings: an electron orbital drawn by kavan's C++ simulation" width="1080" height="608" loading="lazy"><figcaption>an electron orbital, drawn as thousands of particles</figcaption></figure>
+  <p>kavan starts with a simple 2D atom, shows why that model is wrong, moves to the Bohr model and wave-particle duality, and ends up drawing real orbitals as clouds of particles. It's a C++ and OpenGL project, and the full code is on <a href="https://github.com/kavan010/Atoms" target="_blank" rel="noopener noreferrer">GitHub</a>. There's also a <a href="https://www.kavang.com/atom" target="_blank" rel="noopener noreferrer">web version</a> you can play with first.</p>
+  <p>Don't clone it and run it. Rebuild a small version yourself:</p>
+  <ul class="extras">
+    <li><strong>Step 1:</strong> open a window and draw one dot. GLFW + OpenGL is what he uses; raylib is easier if you just want to draw.</li>
+    <li><strong>Step 2:</strong> a 2D atom: a nucleus and electrons going round in circles. Classes, vectors and a game loop.</li>
+    <li><strong>Step 3:</strong> the orbital cloud. Pick thousands of random points with the right probability (C++'s <code>&lt;random&gt;</code>, like his <code>sampleR</code>/<code>sampleTheta</code> functions) and draw them. That's the picture in the reel.</li>
+  </ul>
+  <p>You'll learn more C++ from step 3 than from any tutorial chapter, because you'll have to understand every line.</p>
+  <p class="go"><a href="https://www.youtube.com/watch?v=OSAOh4L41Wg" target="_blank" rel="noopener noreferrer">Watch Simulating Atoms in C++ →</a></p>
+
+  <h2>3. MIT's Introduction to C++ (6.096)</h2>
+  <p class="who">Free lecture notes and problem sets from MIT OpenCourseWare</p>
+  <p>A short MIT course from January 2011, taught in their four-week winter term. There are no videos, just ten sets of lecture notes as PDFs, four problem sets and a final project. That's what makes it good: it's short and it reads like a uni module.</p>
+  <p>The ten lectures:</p>
+  <ul class="extras">
+    <li>1 Introduction · 2 Flow of control · 3 Functions · 4 Arrays and strings · 5 Pointers</li>
+    <li>6 Classes · 7 Object-oriented programming · 8 Memory management · 9 and 10 Advanced topics</li>
+  </ul>
+  <p>Read a lecture, then do the problem set that goes with it: set 1 covers lectures 1 to 2, set 2 covers 3 to 5, set 3 covers 6 to 8 and set 4 covers 9 to 10. Solutions are posted for all four, and there's a final project at the end. It's from 2011, so it won't show you newer things like <code>auto</code> or smart pointers. learncpp (number 5) covers those.</p>
+  <p class="go"><a href="https://ocw.mit.edu/courses/6-096-introduction-to-c-january-iap-2011/" target="_blank" rel="noopener noreferrer">Open the MIT course →</a></p>
+
+  <h2>4. Coding Minecraft in One Week</h2>
+  <p class="who">Hopson builds a Minecraft-style game in C++ and OpenGL in seven days</p>
+  <figure><img src="img/minecraft.jpg" alt="A blocky Minecraft-style island with trees and sand, floating over blue water, from Hopson's C++ voxel game" width="1080" height="608" loading="lazy"><figcaption>day seven: terrain, trees, water</figcaption></figure>
+  <p>An 18-minute video of one person building a voxel game from nothing: chunks, terrain generation, trees, water, a player that walks around. The source is on <a href="https://github.com/Hopson97/MineCraft-One-Week-Challenge" target="_blank" rel="noopener noreferrer">GitHub</a>, and the README links the code as it was at the end of day one and day three, so you can see how it grew instead of only the finished version.</p>
+  <p>Your own version doesn't need to be Minecraft. Do it in this order:</p>
+  <ul class="extras">
+    <li>a window with one cube you can fly around,</li>
+    <li>a 16×16 chunk of cubes, only drawing the faces you can see,</li>
+    <li>terrain heights from noise, so it looks like hills,</li>
+    <li>then trees, water or breaking blocks if you're still having fun.</li>
+  </ul>
+  <p>Each step is a real C++ problem: classes, arrays, memory, speed. If you get to step 3, it's a solid portfolio project.</p>
+  <p class="go"><a href="https://www.youtube.com/watch?v=Xq3isov6mZ8" target="_blank" rel="noopener noreferrer">Watch Coding Minecraft in One Week →</a></p>
+
+  <h2>5. learncpp.com</h2>
+  <p class="who">The free C++ course everyone gets sent to</p>
+  <figure><img src="img/learncpp-quiz.jpg" alt="A learncpp.com quiz question asking for a program that adds and subtracts two numbers, with the expected output and the solution code shown" width="1080" height="608" loading="lazy"><figcaption>every chapter ends with a quiz and full solutions</figcaption></figure>
+  <p>If you ask on r/cpp_questions how to learn C++, this is the answer you get. It's a free text course that starts at "what is a program" and goes through functions, pointers and references, classes, inheritance, virtual functions, templates and exceptions, all in modern C++. It's still updated.</p>
+  <p>The part that makes it work is the quizzes. Almost every chapter ends with a summary and a quiz, and the solutions are hidden behind a Show Solution button. Write your answer first, run it, then open the solution and compare.</p>
+  <p>Chapter 0 tells you how to set up a compiler and an IDE. Do it properly before chapter 1, it saves hours.</p>
+  <p class="go"><a href="https://www.learncpp.com/" target="_blank" rel="noopener noreferrer">Start learncpp →</a></p>
+
+  <h2>The order I'd do it in</h2>
+  <ul class="extras">
+    <li><strong>Weeks 1 to 4:</strong> learncpp is the backbone, a chapter or two a week, quiz every time. When something doesn't click, watch The Cherno's video on it.</li>
+    <li><strong>Alongside it:</strong> MIT's problem sets as extra practice once you've done the matching topics.</li>
+    <li><strong>Once you've done classes:</strong> start the Minecraft-style project, steps 1 and 2.</li>
+    <li><strong>After pointers and memory click:</strong> the atom simulation, if you want something that looks unreal on GitHub.</li>
+  </ul>
+
+  <h2>What I'd skip</h2>
+  <ul class="extras">
+    <li>Fighting with build tools on day one. Use an IDE (Visual Studio on Windows, CLion or VS Code on Mac) and learn CMake later.</li>
+    <li>Watching all 115 Cherno videos before writing anything.</li>
+    <li>Cloning a project, running it and calling it yours. Rebuild a smaller version.</li>
+  </ul>
+
+  <h2>Extras</h2>
+  <ul class="extras">
+    <li>The book in the reel's hook is <strong>A Tour of C++</strong> (3rd edition) by Bjarne Stroustrup, who created C++. It's a short overview of modern C++, good once you know the basics. It isn't free.</li>
+    <li><a href="https://en.cppreference.com/" target="_blank" rel="noopener noreferrer">cppreference.com</a> is the reference everyone ends up on when they need the exact rules for something.</li>
+  </ul>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>

@@ -5,6 +5,7 @@ Resource lists from my reels. If you commented a keyword and I sent you a link, 
 ```
 guides/
 ├── ai/         how to keep up with AI               dec 2026
+├── cpp/        5 free resources for C++             dec 2026
 ├── frontend/   5 free resources for frontend        dec 2026
 ├── gifts/      4 Christmas gifts for tech lovers      dec 2026
 ├── java/       5 free resources for Java            dec 2026
@@ -19,6 +20,7 @@ guides/
 ```
 
 - **ai**: [read it here](ai/README.md) or [open the web version](https://dylantombs.github.io/guides/ai/)
+- **cpp**: [read it here](cpp/README.md) or [open the web version](https://dylantombs.github.io/guides/cpp/)
 - **frontend**: [read it here](frontend/README.md) or [open the web version](https://dylantombs.github.io/guides/frontend/)
 - **gifts**: [read it here](gifts/README.md) or [open the web version](https://dylantombs.github.io/guides/gifts/)
 - **java**: [read it here](java/README.md) or [open the web version](https://dylantombs.github.io/guides/java/)
