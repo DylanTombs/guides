@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 cyber security projects to do now</title>
+<meta name="description" content="The five cyber security projects from the reel: a phishing domain hunter, your own Cloudflare Radar, an ML intrusion detector, a Cloudflare agent security swarm and hacking OWASP Juice Shop, and how to actually build each one.">
+<meta property="og:title" content="5 cyber security projects to do now">
+<meta property="og:description" content="What to build for each one, the tools to use, the order to do them in and what to skip. All free.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/cyber/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>5 cyber security projects to do now</h1>
+  <p class="subtitle">The five from the reel, what to actually build for each one, and the order I'd do them in. All free.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://github.com/elceef/dnstwist" target="_blank" rel="noopener noreferrer">dnstwist</a> <span>· finds look-alike phishing domains</span></li>
+      <li><a href="https://radar.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare Radar</a> <span>· + its <a href="https://developers.cloudflare.com/api/resources/radar/" target="_blank" rel="noopener noreferrer">free API</a></span></li>
+      <li><a href="https://github.com/Western-OC2-Lab/Intrusion-Detection-System-Using-Machine-Learning" target="_blank" rel="noopener noreferrer">ML intrusion detection repo</a> <span>· trained on CICIDS2017</span></li>
+      <li><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener noreferrer">Cloudflare's security-audit skill</a> <span>· a swarm of audit agents</span></li>
+      <li><a href="https://github.com/juice-shop/juice-shop" target="_blank" rel="noopener noreferrer">OWASP Juice Shop</a> <span>· a shop built to be hacked</span></li>
+    </ol>
+  </nav>
+
+  <figure><img src="img/radar.jpg" alt="Cloudflare Radar's dark world map, countries shaded orange by traffic, with Cloudflare data centres as dots" width="1280" height="642"><figcaption><a href="https://radar.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare Radar</a>'s live traffic map</figcaption></figure>
+
+  <p>Most cyber CVs are a list of certs. These five are things you build and can show: something running, a dashboard, a model, a report. Each one is free, each one teaches a different part of security (phishing, network traffic, detection, code auditing, web attacks), and all of them are on things you're allowed to touch.</p>
+
+  <h2>1. Build a phishing hunter</h2>
+  <p class="who">Using dnstwist, the open-source tool for finding look-alike domains</p>
+  <figure><img src="img/dnstwist.jpg" alt="Terminal output of dnstwist --registered paypal.com: 204 registered look-alike domains, one using Cyrillic letters highlighted" width="1280" height="720" loading="lazy"><figcaption><a href="https://github.com/elceef/dnstwist" target="_blank" rel="noopener noreferrer">dnstwist</a> on paypal.com: 1,369 variations checked, 204 already registered</figcaption></figure>
+  <p>Phishing sites live on domains that look like the real one: an extra letter, a hyphen, or a letter swapped for a Cyrillic one that looks identical. dnstwist generates every variation of a domain and checks which ones are actually registered, with their IP and whether they can receive email (an MX record means someone can send phishing email from it).</p>
+  <p>Running it once is a tool. The project is the system around it:</p>
+  <ul class="extras">
+    <li><strong>Step 1:</strong> <code>pip install dnstwist</code>, then <code>dnstwist --registered yourdomain.com</code>. Try a big brand to see how many look-alikes exist.</li>
+    <li><strong>Step 2:</strong> call it from Python (<code>dnstwist.run(domain=..., registered=True, format='null')</code> gives you a list of dicts) and save each run to a database.</li>
+    <li><strong>Step 3:</strong> run it daily on a schedule and alert on <em>new</em> registrations, by email or a Discord webhook. That's the bit companies pay for.</li>
+    <li><strong>Step 4:</strong> score how dangerous each one is. <code>--lsh</code> compares each site's HTML to the real one and <code>--phash</code> compares screenshots, so a near-perfect copy of the login page ranks top.</li>
+  </ul>
+  <p class="go"><a href="https://github.com/elceef/dnstwist" target="_blank" rel="noopener noreferrer">Open dnstwist →</a></p>
+
+  <h2>2. Build your own Cloudflare Radar</h2>
+  <p class="who">A live attack dashboard on top of Cloudflare's free Radar API</p>
+  <p>Cloudflare sits in front of a big chunk of the web, and <a href="https://radar.cloudflare.com/" target="_blank" rel="noopener noreferrer">Radar</a> is where they publish what they see: traffic, outages, bots and attacks by country. Everything on that site comes from a <a href="https://developers.cloudflare.com/api/resources/radar/" target="_blank" rel="noopener noreferrer">free API</a>. You need a free Cloudflare account and an API token, then you send it as <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+  <p>What to build:</p>
+  <ul class="extras">
+    <li><strong>Pull the attack data:</strong> the layer 7 (web attacks) and layer 3 (network DDoS) endpoints, e.g. <a href="https://developers.cloudflare.com/api/resources/radar/subresources/attacks/subresources/layer7/methods/timeseries/" target="_blank" rel="noopener noreferrer">/radar/attacks/layer7/timeseries</a>, broken down by country and attack type.</li>
+    <li><strong>Draw it:</strong> a world map with Leaflet or deck.gl, countries shaded by attack volume, plus a line chart of the last 24 hours.</li>
+    <li><strong>Make it live:</strong> refresh on a timer and highlight spikes ("attacks on X up 300% this hour"). Store the history yourself so you can show trends Radar doesn't.</li>
+  </ul>
+  <p>Deploy it (Cloudflare Pages or Vercel are free) so it's a link on your CV, not a screenshot.</p>
+  <p class="go"><a href="https://developers.cloudflare.com/api/resources/radar/" target="_blank" rel="noopener noreferrer">Open the Radar API docs →</a></p>
+
+  <h2>3. Train an ML model to catch network attacks</h2>
+  <p class="who">An intrusion detector trained on CICIDS2017, a dataset of real attack traffic</p>
+  <figure><img src="img/ids.jpg" alt="A terminal feed of network flows, each labelled by a random forest as OK, DOS, PORTSCAN, BOT or WEBATTACK with a confidence percentage" width="1280" height="720" loading="lazy"><figcaption>the feed from the reel: a random forest labelling each flow</figcaption></figure>
+  <p>CICIDS2017, from the Canadian Institute for Cybersecurity, is network traffic recorded over five days with real attacks mixed in: DoS, port scans, brute force, web attacks, botnets. Each row is one connection ("flow") with about 80 numbers describing it: how long it lasted, packet sizes, timings.</p>
+  <p><a href="https://github.com/Western-OC2-Lab/Intrusion-Detection-System-Using-Machine-Learning" target="_blank" rel="noopener noreferrer">This repo</a> ships a cleaned sample of it (about 56,000 flows), which is what the reel used. A plain random forest from scikit-learn got 99.5% on it. That number is the trap, though:</p>
+  <ul class="extras">
+    <li><strong>Make it honest:</strong> a random train/test split puts flows from the same attack in both halves. Train on some days and test on a different day, and watch the score drop. Explaining why is what makes this a real project.</li>
+    <li><strong>Show what it learned:</strong> plot feature importance. You'll see which numbers actually give a port scan away.</li>
+    <li><strong>Make it live:</strong> run <a href="https://github.com/ahlashkari/CICFlowMeter" target="_blank" rel="noopener noreferrer">CICFlowMeter</a> (the tool that made the dataset) on your own laptop's traffic, feed the flows to your model, and print a feed like the one in the reel.</li>
+  </ul>
+  <p class="go"><a href="https://github.com/Western-OC2-Lab/Intrusion-Detection-System-Using-Machine-Learning" target="_blank" rel="noopener noreferrer">Open the repo →</a></p>
+
+  <h2>4. Use Cloudflare agent skills to create a security swarm</h2>
+  <p class="who">Cloudflare's open-source skill that turns a coding agent into a team of auditors</p>
+  <figure><img src="img/hunting.jpg" alt="The HUNTING.md file in Cloudflare's security-audit-skill repo: Vulnerability Hunting, Phase 2: run coverage-led hunting waves" width="1280" height="720" loading="lazy"><figcaption>HUNTING.md: the instructions each hunter agent gets</figcaption></figure>
+  <p>Cloudflare published the skill that seeded their own vulnerability-finding system. You install it into a coding agent (Claude Code, Codex, OpenCode or Pi) and say "security audit this codebase". It maps the repo, splits it into units, and sends separate hunter agents after each one. Every finding gets checked by a second, independent agent, and you get a report with the attack path, the impact and a fix.</p>
+  <p>The interesting part is reading how it works. Each agent's job is a markdown file in <a href="https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit" target="_blank" rel="noopener noreferrer">skills/security-audit</a>: RECONNAISSANCE, HUNTING, ATTACK-CLASSES, VALIDATION-AND-REPORTING, plus one per area (web auth, cloud, AI and LLM, supply chain).</p>
+  <ul class="extras">
+    <li><strong>Run it on something you own:</strong> an old project of yours, or Juice Shop's source code (number 5), which you know is full of holes. See what it finds and what it misses.</li>
+    <li><strong>Follow their safety advice:</strong> the README says to run it in a disposable container with the code mounted read-only. Their kit in <code>containers/</code> does most of it.</li>
+    <li><strong>Mind the cost:</strong> they quote 1 to 2.5 hours and $17 to $51 of model usage for a medium repo, 20 to 40 minutes for a small one. Start small.</li>
+    <li><strong>Make it yours:</strong> write your own agent file for an area you care about, then compare runs with and without it.</li>
+  </ul>
+  <p class="go"><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener noreferrer">Open the security-audit skill →</a></p>
+
+  <h2>5. Hack OWASP Juice Shop</h2>
+  <p class="who">A fake online shop with 100+ hacking challenges, made by OWASP to be broken</p>
+  <p>Juice Shop looks like a normal web shop, but it has almost every common web vulnerability built in on purpose: SQL injection, broken access control, XSS, weak passwords and more. A hidden score board tracks which challenges you've solved, and finding the score board is the first challenge.</p>
+  <ul class="extras">
+    <li><strong>Run it locally:</strong> <code>docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop</code>, then open <code>localhost:3000</code>. Only ever attack your own copy.</li>
+    <li><strong>Get the tools:</strong> your browser's dev tools first, then <a href="https://portswigger.net/burp/communitydownload" target="_blank" rel="noopener noreferrer">Burp Suite Community</a> (free) to catch and change requests, like in the reel.</li>
+    <li><strong>Use the free book:</strong> <a href="https://pwning.owasp-juice.shop" target="_blank" rel="noopener noreferrer">Pwning OWASP Juice Shop</a> explains each category and has hints. Try for a while before opening the solutions.</li>
+    <li><strong>Write it up:</strong> for each challenge, what was wrong, how you found it and how you'd fix it. A write-up of 20 challenges is a better CV item than "solved Juice Shop".</li>
+  </ul>
+  <p class="go"><a href="https://github.com/juice-shop/juice-shop" target="_blank" rel="noopener noreferrer">Open OWASP Juice Shop →</a></p>
+
+  <h2>The order I'd do it in</h2>
+  <ul class="extras">
+    <li><strong>Start with Juice Shop.</strong> It's the quickest way to learn how web attacks actually work, and everything else makes more sense after.</li>
+    <li><strong>Then the phishing hunter,</strong> a small Python project that's useful straight away.</li>
+    <li><strong>Then your Radar dashboard,</strong> to practise working with an API and building something you can deploy.</li>
+    <li><strong>Then the ML detector,</strong> once you're comfortable with pandas and scikit-learn.</li>
+    <li><strong>Finish with the security swarm,</strong> pointed at your own projects from the steps above.</li>
+  </ul>
+
+  <h2>What I'd skip</h2>
+  <ul class="extras">
+    <li>Running tools against sites you don't own. Juice Shop and your own code are the targets. dnstwist only looks up public DNS records, which is fine.</li>
+    <li>Putting "99.5% accuracy" on your CV without saying how you tested it.</li>
+    <li>Cloning a repo and calling it your project. Each of these is a starting point: add the part that's yours.</li>
+  </ul>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
