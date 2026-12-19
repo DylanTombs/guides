@@ -67,7 +67,7 @@ footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-al
 <body>
 <article>
   <h1>5 data science projects to do now</h1>
-  <p class="subtitle">How to build each one, what makes it a good project, and the order to learn in. All free.</p>
+  <p class="subtitle">How to build each one, what makes it a good project, and the order to learn in. All free. Code for each one: <a href="https://github.com/DylanTombs/data-science-projects" target="_blank" rel="noopener noreferrer">data-science-projects</a>.</p>
   <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
   <hr>
   <figure><img src="img/bluesky.jpg" alt="The Bluesky network in 3D: language communities lifted above the English ones" width="1280" height="1067"><figcaption>The Bluesky network in 3D: language communities lifted above the English ones</figcaption></figure>
@@ -83,7 +83,7 @@ footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-al
   </nav>
   <h2>1. Pull live F1 data with FastF1 and break down any race</h2>
   <figure><img src="img/f1.jpg" alt="VER and HAM tracked with live speed tags on the last lap of Abu Dhabi 2021" width="1280" height="1067" loading="lazy"><figcaption>VER and HAM tracked with live speed tags on the last lap of Abu Dhabi 2021</figcaption></figure>
-  <p>Use <a href="https://docs.fastf1.dev/" target="_blank" rel="noopener noreferrer">FastF1</a>: F1's official timing and telemetry for every session since 2018, live or after the race.</p>
+  <p>Use <a href="https://docs.fastf1.dev/" target="_blank" rel="noopener noreferrer">FastF1</a>: F1's official timing and telemetry for every session since 2018, live or after the race (recent seasons may ask you to log in with an F1 account).</p>
   <ul class="extras">
     <li>Plot two drivers' speed traces over the same lap. The gaps show who brakes later and carries more speed.</li>
     <li>Then tyre wear per stint, the gap between two cars over a race, pit stop timing.</li>
@@ -91,6 +91,7 @@ footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-al
   <pre><code>lap = session.laps.pick_drivers(&#x27;VER&#x27;).pick_fastest()
 tel = lap.get_car_data().add_distance()  # speed, throttle, brake, gear vs distance</code></pre>
   <p class="go">Good project = one question answered. "Where did Verstappen win the last lap?" beats a dashboard.</p>
+  <p class="go"><a href="https://github.com/DylanTombs/data-science-projects/tree/main/f1" target="_blank" rel="noopener noreferrer">Code →</a></p>
   <h2>2. Use live Bluesky data to analyse social media trends and communities</h2>
   <p>Stream every like, reply and repost live from <a href="https://docs.bsky.app/docs/advanced-guides/firehose" target="_blank" rel="noopener noreferrer">Jetstream</a>, no account needed.</p>
   <ul class="extras">
@@ -99,6 +100,7 @@ tel = lap.get_car_data().add_distance()  # speed, throttle, brake, gear vs dista
     <li>Run it for a day for trends: which communities grow, what spreads between them.</li>
   </ul>
   <p class="go">Good project = a finding, not a pretty graph. Keep individual accounts out of what you publish.</p>
+  <p class="go"><a href="https://github.com/DylanTombs/data-science-projects/tree/main/bluesky" target="_blank" rel="noopener noreferrer">Code →</a></p>
   <h2>3. Use YOLO to track every player and analyse the tracking data</h2>
   <figure><img src="img/football.jpg" alt="Tracked players with the back line, gaps in metres and a live stats bar" width="1280" height="1067" loading="lazy"><figcaption>Tracked players with the back line, gaps in metres and a live stats bar</figcaption></figure>
   <ul class="extras">
@@ -107,6 +109,7 @@ tel = lap.get_car_data().add_distance()  # speed, throttle, brake, gear vs dista
     <li>Measure line height, back-line width, gaps between defenders, speeds.</li>
   </ul>
   <p class="go">Good project = numbers you've checked against something of known size (a goal is 7.32 m wide). Mine were 5 m off until I recalibrated.</p>
+  <p class="go"><a href="https://github.com/DylanTombs/data-science-projects/tree/main/football" target="_blank" rel="noopener noreferrer">Code →</a></p>
   <h2>4. Learn to model real-world data with Harvard's free courses, then apply it to anything</h2>
   <figure><img src="img/harvard.jpg" alt="CS50 R: plotting price against sugar for 85 sweets" width="1280" height="1067" loading="lazy"><figcaption>CS50 R: plotting price against sugar for 85 sweets</figcaption></figure>
   <ul class="extras">
@@ -125,6 +128,7 @@ tel = lap.get_car_data().add_distance()  # speed, throttle, brake, gear vs dista
   </ul>
   <p><strong>Large scale: a whole organism.</strong> The <a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener noreferrer">AlphaFold Database</a> has over 200 million predicted structures, with downloads per organism (human: 23,586). Confidence sits in the B-factor column of each file, so Biopython can read a whole proteome: compare how much of each organism is disordered, or find proteins nobody has a structure for yet.</p>
   <p class="go">Good project = a biology question. Server results are for non-commercial use, and not for docking or drug screening.</p>
+  <p class="go"><a href="https://github.com/DylanTombs/data-science-projects/tree/main/alphafold" target="_blank" rel="noopener noreferrer">Code →</a></p>
   <h2>The order I'd do it in</h2>
   <ol class="extras">
     <li><strong>Harvard</strong> alongside everything.</li>

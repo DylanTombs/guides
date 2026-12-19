@@ -1,6 +1,6 @@
 # 5 data science projects to do now
 
-The five from the reel: how to build each one, what makes it a good project, and the order to learn in. All free. [Web version](https://dylantombs.github.io/guides/data/).
+The five from the reel: how to build each one, what makes it a good project, and the order to learn in. All free. [Web version](https://dylantombs.github.io/guides/data/). Code for each one: [data-science-projects](https://github.com/DylanTombs/data-science-projects).
 
 ![The Bluesky network in 3D: language communities lifted above the English ones](img/bluesky.jpg)
 
@@ -16,7 +16,7 @@ The five from the reel: how to build each one, what makes it a good project, and
 
 ![VER and HAM tracked with live speed tags on the last lap of Abu Dhabi 2021](img/f1.jpg)
 
-Use [FastF1](https://docs.fastf1.dev/): F1's official timing and telemetry for every session since 2018, live or after the race.
+Use [FastF1](https://docs.fastf1.dev/): F1's official timing and telemetry for every session since 2018, live or after the race (recent seasons may ask you to log in with an F1 account).
 
 - Plot two drivers' speed traces over the same lap. The gaps show who brakes later and carries more speed.
 - Then tyre wear per stint, the gap between two cars over a race, pit stop timing.
@@ -28,6 +28,8 @@ tel = lap.get_car_data().add_distance()  # speed, throttle, brake, gear vs dista
 
 Good project = one question answered. "Where did Verstappen win the last lap?" beats a dashboard.
 
+[Code →](https://github.com/DylanTombs/data-science-projects/tree/main/f1)
+
 ## 2. Use live Bluesky data to analyse social media trends and communities
 
 Stream every like, reply and repost live from [Jetstream](https://docs.bsky.app/docs/advanced-guides/firehose), no account needed.
@@ -38,6 +40,8 @@ Stream every like, reply and repost live from [Jetstream](https://docs.bsky.app/
 
 Good project = a finding, not a pretty graph. Keep individual accounts out of what you publish.
 
+[Code →](https://github.com/DylanTombs/data-science-projects/tree/main/bluesky)
+
 ## 3. Use YOLO to track every player and analyse the tracking data
 
 ![Tracked players with the back line, gaps in metres and a live stats bar](img/football.jpg)
@@ -47,6 +51,8 @@ Good project = a finding, not a pretty graph. Keep individual accounts out of wh
 - Measure line height, back-line width, gaps between defenders, speeds.
 
 Good project = numbers you've checked against something of known size (a goal is 7.32 m wide). Mine were 5 m off until I recalibrated.
+
+[Code →](https://github.com/DylanTombs/data-science-projects/tree/main/football)
 
 ## 4. Learn to model real-world data with Harvard's free courses, then apply it to anything
 
@@ -71,6 +77,8 @@ Good project = your own dataset and a model you can explain.
 **Large scale: a whole organism.** The [AlphaFold Database](https://alphafold.ebi.ac.uk/) has over 200 million predicted structures, with downloads per organism (human: 23,586). Confidence sits in the B-factor column of each file, so Biopython can read a whole proteome: compare how much of each organism is disordered, or find proteins nobody has a structure for yet.
 
 Good project = a biology question. Server results are for non-commercial use, and not for docking or drug screening.
+
+[Code →](https://github.com/DylanTombs/data-science-projects/tree/main/alphafold)
 
 ## The order I'd do it in
 
