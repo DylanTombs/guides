@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 data science projects to do now</title>
+<meta name="description" content="The five data science projects from the reel: F1 telemetry with FastF1, live Bluesky communities, player tracking with YOLO, Harvard\'s free courses and AlphaFold. How to build each one.">
+<meta property="og:title" content="5 data science projects to do now">
+<meta property="og:description" content="How to build each one, what makes it a good project, and the order to learn in. All free.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/data/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ol.extras{padding-left:1.3em;margin:0 0 18px}
+ol.extras li{margin:0 0 12px}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+pre{background:var(--soft);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 18px;line-height:1.5}
+pre code{background:none;padding:0;font-size:.8em}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>5 data science projects to do now</h1>
+  <p class="subtitle">How to build each one, what makes it a good project, and the order to learn in. All free.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+  <figure><img src="img/bluesky.jpg" alt="The Bluesky network in 3D: language communities lifted above the English ones" width="1280" height="1067"><figcaption>The Bluesky network in 3D: language communities lifted above the English ones</figcaption></figure>
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://docs.fastf1.dev/" target="_blank" rel="noopener noreferrer">FastF1</a> <span>· Python library for F1 timing and telemetry</span></li>
+      <li><a href="https://docs.bsky.app/docs/advanced-guides/firehose" target="_blank" rel="noopener noreferrer">Bluesky Jetstream</a> <span>· every like, post and follow, live, no account</span></li>
+      <li><a href="https://github.com/roboflow/sports" target="_blank" rel="noopener noreferrer">roboflow/sports</a> + <a href="https://github.com/metrica-sports/sample-data" target="_blank" rel="noopener noreferrer">Metrica sample tracking data</a></li>
+      <li><a href="https://cs50.harvard.edu/r/" target="_blank" rel="noopener noreferrer">CS50's Introduction to Programming with R</a> + <a href="https://www.harvardonline.harvard.edu/course/data-science-professional-certificate" target="_blank" rel="noopener noreferrer">HarvardX Data Science</a> (free to audit)</li>
+      <li><a href="https://alphafoldserver.com/" target="_blank" rel="noopener noreferrer">AlphaFold Server</a> + <a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener noreferrer">AlphaFold Database</a></li>
+    </ol>
+  </nav>
+  <h2>1. Pull live F1 data with FastF1 and break down any race</h2>
+  <figure><img src="img/f1.jpg" alt="VER and HAM tracked with live speed tags on the last lap of Abu Dhabi 2021" width="1280" height="1067" loading="lazy"><figcaption>VER and HAM tracked with live speed tags on the last lap of Abu Dhabi 2021</figcaption></figure>
+  <p>Use <a href="https://docs.fastf1.dev/" target="_blank" rel="noopener noreferrer">FastF1</a>: F1's official timing and telemetry for every session since 2018, live or after the race.</p>
+  <ul class="extras">
+    <li>Plot two drivers' speed traces over the same lap. The gaps show who brakes later and carries more speed.</li>
+    <li>Then tyre wear per stint, the gap between two cars over a race, pit stop timing.</li>
+  </ul>
+  <pre><code>lap = session.laps.pick_drivers(&#x27;VER&#x27;).pick_fastest()
+tel = lap.get_car_data().add_distance()  # speed, throttle, brake, gear vs distance</code></pre>
+  <p class="go">Good project = one question answered. "Where did Verstappen win the last lap?" beats a dashboard.</p>
+  <h2>2. Use live Bluesky data to analyse social media trends and communities</h2>
+  <p>Stream every like, reply and repost live from <a href="https://docs.bsky.app/docs/advanced-guides/firehose" target="_blank" rel="noopener noreferrer">Jetstream</a>, no account needed.</p>
+  <ul class="extras">
+    <li>Build a graph of who interacts with who and find its communities (Leiden).</li>
+    <li>Work out what each community is. Mine were languages: German, Japanese, Spanish, French, Korean, Portuguese, Finnish. The algorithm never saw language.</li>
+    <li>Run it for a day for trends: which communities grow, what spreads between them.</li>
+  </ul>
+  <p class="go">Good project = a finding, not a pretty graph. Keep individual accounts out of what you publish.</p>
+  <h2>3. Use YOLO to track every player and analyse the tracking data</h2>
+  <figure><img src="img/football.jpg" alt="Tracked players with the back line, gaps in metres and a live stats bar" width="1280" height="1067" loading="lazy"><figcaption>Tracked players with the back line, gaps in metres and a live stats bar</figcaption></figure>
+  <ul class="extras">
+    <li>Learn on <a href="https://github.com/metrica-sports/sample-data" target="_blank" rel="noopener noreferrer">Metrica's tracking data</a> with <a href="https://github.com/Friends-of-Tracking-Data-FoTD/LaurieOnTracking" target="_blank" rel="noopener noreferrer">Laurie Shaw's tutorials</a> first.</li>
+    <li>Then track players from video with YOLO (<a href="https://github.com/roboflow/sports" target="_blank" rel="noopener noreferrer">roboflow/sports</a>) and turn pixels into metres with a homography.</li>
+    <li>Measure line height, back-line width, gaps between defenders, speeds.</li>
+  </ul>
+  <p class="go">Good project = numbers you've checked against something of known size (a goal is 7.32 m wide). Mine were 5 m off until I recalibrated.</p>
+  <h2>4. Learn to model real-world data with Harvard's free courses, then apply it to anything</h2>
+  <figure><img src="img/harvard.jpg" alt="CS50 R: plotting price against sugar for 85 sweets" width="1280" height="1067" loading="lazy"><figcaption>CS50 R: plotting price against sugar for 85 sweets</figcaption></figure>
+  <ul class="extras">
+    <li>The clip is <a href="https://cs50.harvard.edu/r/" target="_blank" rel="noopener noreferrer">CS50's Introduction to Programming with R</a>, free.</li>
+    <li>For modelling: <a href="https://www.harvardonline.harvard.edu/course/data-science-professional-certificate" target="_blank" rel="noopener noreferrer">HarvardX Data Science</a>, free to audit. Inference and Modeling, Linear Regression, then Machine Learning.</li>
+    <li>Then apply it to your own data: your F1 laps, your Spotify history, house prices where you live.</li>
+  </ul>
+  <p class="go">Good project = your own dataset and a model you can explain.</p>
+  <h2>5. Use AlphaFold to model protein shapes and analyse biology data on a micro and large scale</h2>
+  <figure><img src="img/alphafold.jpg" alt="AlphaFold Server: a predicted structure coloured by confidence, with its error plot" width="1280" height="1067" loading="lazy"><figcaption>AlphaFold Server: a predicted structure coloured by confidence, with its error plot</figcaption></figure>
+  <p><strong>Micro: one protein.</strong> <a href="https://alphafoldserver.com/" target="_blank" rel="noopener noreferrer">AlphaFold Server</a> runs AlphaFold 3 free for non-commercial use (Google account, daily job limit). Paste a protein sequence from <a href="https://www.uniprot.org/" target="_blank" rel="noopener noreferrer">UniProt</a> and get its 3D structure in minutes.</p>
+  <ul class="extras">
+    <li>Read the colours: confidence per residue (pLDDT). Blue (90+) is reliable, orange (under 50) usually means a floppy, disordered region.</li>
+    <li>Read the PAE plot: how sure it is about where parts sit relative to each other.</li>
+    <li>Compare it with the real structure from the <a href="https://www.rcsb.org/" target="_blank" rel="noopener noreferrer">PDB</a> if one exists, or add a second protein or DNA to model a complex.</li>
+  </ul>
+  <p><strong>Large scale: a whole organism.</strong> The <a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener noreferrer">AlphaFold Database</a> has over 200 million predicted structures, with downloads per organism (human: 23,586). Confidence sits in the B-factor column of each file, so Biopython can read a whole proteome: compare how much of each organism is disordered, or find proteins nobody has a structure for yet.</p>
+  <p class="go">Good project = a biology question. Server results are for non-commercial use, and not for docking or drug screening.</p>
+  <h2>The order I'd do it in</h2>
+  <ol class="extras">
+    <li><strong>Harvard</strong> alongside everything.</li>
+    <li><strong>F1</strong>: clean data, quick wins.</li>
+    <li><strong>Bluesky</strong>: live data and graphs.</li>
+    <li><strong>AlphaFold</strong>: a new field, at scale.</li>
+    <li><strong>Football</strong> last: computer vision plus geometry.</li>
+  </ol>
+  <h2>What I'd skip</h2>
+  <ul class="extras">
+    <li>Calling a cluster a topic before checking it.</li>
+    <li>Pixel distances you haven't checked.</li>
+    <li>Paying for a certificate before finishing the free version.</li>
+  </ul>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
