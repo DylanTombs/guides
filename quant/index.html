@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 projects to get cracked at quant</title>
+<meta name="description" content="The five quant finance projects from the reel: factory heat and oil tanks from space, Monte Carlo, hierarchical risk parity and a Bitcoin crash replay.">
+<meta property="og:title" content="5 projects to get cracked at quant">
+<meta property="og:description" content="How to build each one, what makes it a good project, and the order to do them in. All free.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/quant/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ol.extras{padding-left:1.3em;margin:0 0 18px}
+ol.extras li{margin:0 0 12px}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+pre{background:var(--soft);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 18px;line-height:1.5}
+pre code{background:none;padding:0;font-size:.8em}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>5 projects to get cracked at quant</h1>
+  <p class="subtitle">How to build each one, what makes it a good project, and the order to do them in. All free.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://climatetrace.org/news/views-from-above-gary-works-us-steel-gary-in-usa" target="_blank" rel="noopener noreferrer">How Climate TRACE reads a steel plant from space</a> + <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2" target="_blank" rel="noopener noreferrer">free Landsat heat data</a></li>
+      <li><a href="https://github.com/kheyer/Oil-Tank-Volume-Estimation" target="_blank" rel="noopener noreferrer">Oil-Tank-Volume-Estimation</a> + <a href="https://www.youtube.com/watch?v=K3JUFrhIyA4" target="_blank" rel="noopener noreferrer">the video</a></li>
+      <li><a href="https://github.com/DylanTombs/quant-simulations" target="_blank" rel="noopener noreferrer">quant-simulations</a> <span>· my Monte Carlo code</span></li>
+      <li><a href="https://github.com/PyPortfolio/PyPortfolioOpt" target="_blank" rel="noopener noreferrer">PyPortfolioOpt</a> <span>· group stocks and size a portfolio</span></li>
+      <li><a href="https://docs.deribit.com/" target="_blank" rel="noopener noreferrer">Deribit's API</a> <span>· old Bitcoin option trades, no account</span></li>
+    </ol>
+  </nav>
+  <h2>1. Track factory heat by satellite to help predict company earnings</h2>
+  <figure><img src="img/heat.jpg" alt="Gary Works, the largest US Steel plant, in Landsat&#x27;s heat band" width="1080" height="900" loading="lazy"><figcaption>Gary Works, the largest US Steel plant, in Landsat's heat band</figcaption></figure>
+  <p>A steel plant that slows down gets cooler, and satellites pass over long before the company reports. The clip is Gary Works in Indiana, US Steel's largest plant.</p>
+  <ul class="extras">
+    <li><strong>See it done:</strong> <a href="https://climatetrace.org/news/views-from-above-gary-works-us-steel-gary-in-usa" target="_blank" rel="noopener noreferrer">Climate TRACE</a> shows this exact plant going quiet when three of its four blast furnaces ramped down by May 2020.</li>
+    <li><strong>Get the data:</strong> Landsat 8 and 9 surface temperature, free on <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2" target="_blank" rel="noopener noreferrer">Planetary Computer</a>. This <a href="https://docs.digitalearthafrica.org/en/latest/sandbox/notebooks/Datasets/Landsat_Surface_Temperature.html" target="_blank" rel="noopener noreferrer">notebook</a> shows how to load it and mask the clouds.</li>
+    <li><strong>Remove the seasons:</strong> this is the whole project. Raw heat mostly follows the weather, so measure the plant against the land around it. <a href="https://www.mdpi.com/2071-1050/10/6/1935" target="_blank" rel="noopener noreferrer">This paper</a> does it for five steel plants.</li>
+    <li>For the furnaces themselves, use Sentinel-2's bands 11 and 12, which pick out very hot spots.</li>
+  </ul>
+  <pre><code>celsius = band * 0.00341802 + 149.0 - 273.15   # Landsat surface temperature band
+signal = celsius[plant].mean() - celsius[nearby_land].mean()</code></pre>
+  <p class="go">Good project = test it on a shutdown you already know about, like spring 2020, before you predict anything.</p>
+  <h2>2. Measure the shadows in oil tanks to help predict oil prices</h2>
+  <figure><img src="img/oil.jpg" alt="A real tank from above, with simulated shadows" width="1080" height="900" loading="lazy"><figcaption>A real tank from above, with simulated shadows</figcaption></figure>
+  <p>Many big oil tanks have a roof that floats on the oil. As the tank empties the roof sinks, and the shadow inside gets bigger.</p>
+  <ul class="extras">
+    <li>Start with <a href="https://github.com/kheyer/Oil-Tank-Volume-Estimation" target="_blank" rel="noopener noreferrer">this repo</a> for the method and its <a href="https://www.kaggle.com/datasets/towardsentropy/oil-storage-tanks" target="_blank" rel="noopener noreferrer">labelled images</a>. It's from 2019, so expect to update some code. <a href="https://github.com/PantosThn/Satellite-Oil-Storage-Monitoring" target="_blank" rel="noopener noreferrer">This one</a> does the same for a refinery in Greece.</li>
+    <li>Find the tanks (YOLO), cut out the two shadows, compare them.</li>
+    <li>Add up a whole site over time, then compare it with the <a href="https://www.eia.gov/petroleum/supply/weekly/" target="_blank" rel="noopener noreferrer">official US stock figures</a>, out every week.</li>
+  </ul>
+  <pre><code>fullness = 1 - inside_shadow_area / outside_shadow_area</code></pre>
+  <p class="go">Good project = one site tracked over time and checked against the official numbers. More oil in storage often goes with lower prices, but it's one clue of many.</p>
+  <h2>3. Simulate 100,000 futures of a stock with Monte Carlo</h2>
+  <figure><img src="img/monte-carlo.jpg" alt="100,000 simulated price paths and where they end up" width="1080" height="900" loading="lazy"><figcaption>100,000 simulated price paths and where they end up</figcaption></figure>
+  <p>Simulate a price thousands of times and look at the spread of results. The best first project here, because you can check your answer.</p>
+  <ul class="extras">
+    <li>Price a call option, then compare it with the Black-Scholes formula. They should nearly match.</li>
+    <li>Then price something with no simple formula, like an option on the average price.</li>
+    <li>My code: <a href="https://github.com/DylanTombs/quant-simulations" target="_blank" rel="noopener noreferrer">quant-simulations</a>. Prefer a video? <a href="https://www.youtube.com/watch?v=6-dhdMDiYWQ" target="_blank" rel="noopener noreferrer">Monte Carlo of a stock portfolio</a>.</li>
+  </ul>
+  <pre><code>import numpy as np
+S, K, T, r, sigma = 100, 100, 1, 0.04, 0.2
+Z = np.random.default_rng(0).standard_normal(100_000)
+end = S * np.exp((r - sigma**2 / 2) * T + sigma * np.sqrt(T) * Z)
+print(np.exp(-r * T) * np.maximum(end - K, 0).mean())  # 9.91, Black-Scholes gives 9.93</code></pre>
+  <p class="go">Good project = show the error shrinking. Four times the paths should halve it.</p>
+  <h2>4. Group stocks that move together to spread your risk</h2>
+  <figure><img src="img/stock-grid.jpg" alt="How 41 stocks move together, sorted into groups" width="1080" height="900" loading="lazy"><figcaption>How 41 stocks move together, sorted into groups</figcaption></figure>
+  <p>Ten stocks that all move together are really one bet. Hierarchical risk parity groups them first, then splits the risk between the groups.</p>
+  <ul class="extras">
+    <li><a href="https://github.com/PyPortfolio/PyPortfolioOpt" target="_blank" rel="noopener noreferrer">PyPortfolioOpt</a> has it built in. Get that working, then write it yourself: it's three steps (cluster, reorder, split).</li>
+    <li>Draw the correlation grid before and after sorting. The blocks you see are the groups.</li>
+    <li>The original paper: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2708678" target="_blank" rel="noopener noreferrer">Building Diversified Portfolios that Outperform Out of Sample</a>, by Marcos López de Prado.</li>
+  </ul>
+  <pre><code># pip install PyPortfolioOpt yfinance "scipy&lt;1.17"   (it breaks on the newest SciPy)
+import yfinance as yf
+from pypfopt import HRPOpt
+prices = yf.download(["JPM", "BAC", "NVDA", "AMD", "XOM", "CVX", "KO", "PEP"], period="3y")["Close"]
+hrp = HRPOpt(prices.pct_change().dropna())
+hrp.optimize()
+print(hrp.clean_weights())</code></pre>
+  <p class="go">Good project = compare it with putting the same amount in every stock, on dates the model never saw. Equal weights are harder to beat than you'd think.</p>
+  <h2>5. Replay a Bitcoin options crash to analyse how volatility spreads</h2>
+  <p>Implied volatility is how big a move option prices are expecting. Plot it for every strike and expiry and you get a surface. Replay it through a crash and you see where panic hits first.</p>
+  <ul class="extras">
+    <li>The reel uses 10 October 2025, when Bitcoin fell from about $121,000 to $105,000 in a day.</li>
+    <li>That evening, the volatility on short-dated options that pay out in a crash went from about 55% to 95%. Options months from expiry moved far less.</li>
+    <li>Deribit's old trades are free, and each one comes with its volatility and the Bitcoin price.</li>
+    <li>Fit a smooth surface every few minutes, then animate it. New to surfaces? <a href="https://www.youtube.com/watch?v=5JEeAsQqlro" target="_blank" rel="noopener noreferrer">This video</a> builds a live one (for US stocks, with an Interactive Brokers account).</li>
+  </ul>
+  <pre><code>import pandas as pd, requests
+url = "https://history.deribit.com/api/v2/public/get_last_trades_by_currency_and_time"
+start = int(pd.Timestamp("2025-10-10 21:00", tz="UTC").timestamp() * 1000)
+r = requests.get(url, params={"currency": "BTC", "kind": "option", "count": 1000, "sorting": "asc",
+                              "start_timestamp": start, "end_timestamp": start + 600_000}).json()
+trades = pd.DataFrame(r["result"]["trades"])  # instrument_name, iv, index_price, timestamp</code></pre>
+  <p class="go">Good project = compare two crashes. Which options reacted first, and how long did they take to calm down?</p>
+  <h2>The order I'd do it in</h2>
+  <ol class="extras">
+    <li><strong>Monte Carlo</strong>: the simplest, and you can check the answer.</li>
+    <li><strong>Stock groups</strong>: real prices and your first proper test.</li>
+    <li><strong>Bitcoin crash</strong>: options and messy trade data.</li>
+    <li><strong>Oil tanks</strong>: computer vision.</li>
+    <li><strong>Factory heat</strong> last: easy to plot, hard to prove.</li>
+  </ol>
+  <h2>What I'd skip</h2>
+  <ul class="extras">
+    <li>Predicting tomorrow's price with a neural network. Everyone has one, and most don't hold up on new data.</li>
+    <li>Any backtest without trading costs.</li>
+    <li>Paid data. Everything here is free.</li>
+  </ul>
+  <p>For learning, not investment advice.</p>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>

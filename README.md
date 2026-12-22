@@ -16,6 +16,7 @@ guides/
 ├── papers/     3 AI papers to read before 2027      dec 2026
 ├── projects/   3 projects to become an AI engineer   nov 2026
 ├── python/     how I'd learn Python from scratch     dec 2026
+├── quant/      5 projects to get cracked at quant    dec 2026
 ├── roadmap/    how I'd learn AI before 2027          dec 2026
 ├── rust/       how I'd learn Rust, in order          nov 2026
 └── startup/    5 free things for your startup        nov 2026
@@ -33,6 +34,7 @@ guides/
 - **papers**: [read it here](papers/README.md) or [open the web version](https://dylantombs.github.io/guides/papers/)
 - **projects**: [read it here](projects/README.md) or [open the web version](https://dylantombs.github.io/guides/projects/)
 - **python**: [read it here](python/README.md) or [open the web version](https://dylantombs.github.io/guides/python/)
+- **quant**: [read it here](quant/README.md) or [open the web version](https://dylantombs.github.io/guides/quant/)
 - **roadmap**: [read it here](roadmap/README.md) or [open the web version](https://dylantombs.github.io/guides/roadmap/)
 - **rust**: [read it here](rust/README.md) or [open the web version](https://dylantombs.github.io/guides/rust/)
 - **startup**: [read it here](startup/README.md) or [open the web version](https://dylantombs.github.io/guides/startup/)
