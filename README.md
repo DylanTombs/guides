@@ -14,6 +14,7 @@ guides/
 ├── maths/      5 modules to become an ML engineer   dec 2026
 ├── ml/         3 ML videos instead of doomscrolling  dec 2026
 ├── papers/     3 AI papers to read before 2027      dec 2026
+├── physics/    5 physics projects to code from scratch  dec 2026
 ├── projects/   3 projects to become an AI engineer   nov 2026
 ├── python/     how I'd learn Python from scratch     dec 2026
 ├── quant/      5 projects to get cracked at quant    dec 2026
@@ -32,6 +33,7 @@ guides/
 - **maths**: [read it here](maths/README.md) or [open the web version](https://dylantombs.github.io/guides/maths/)
 - **ml**: [read it here](ml/README.md) or [open the web version](https://dylantombs.github.io/guides/ml/)
 - **papers**: [read it here](papers/README.md) or [open the web version](https://dylantombs.github.io/guides/papers/)
+- **physics**: [read it here](physics/README.md) or [open the web version](https://dylantombs.github.io/guides/physics/)
 - **projects**: [read it here](projects/README.md) or [open the web version](https://dylantombs.github.io/guides/projects/)
 - **python**: [read it here](python/README.md) or [open the web version](https://dylantombs.github.io/guides/python/)
 - **quant**: [read it here](quant/README.md) or [open the web version](https://dylantombs.github.io/guides/quant/)

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 physics projects to code from scratch</title>
+<meta name="description" content="Five physics projects from the reel: a rocket on your desk, colliding galaxies, the Higgs, chaotic pendulums and two black holes. Code included.">
+<meta property="og:title" content="5 physics projects to code from scratch">
+<meta property="og:description" content="What each one is, what you'll learn, and how to take it further. All free, code included.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/physics/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ol.extras{padding-left:1.3em;margin:0 0 18px}
+ol.extras li{margin:0 0 12px}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+pre{background:var(--soft);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 18px;line-height:1.5}
+pre code{background:none;padding:0;font-size:.8em}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body>
+<article>
+  <h1>5 physics projects to code from scratch</h1>
+  <p class="subtitle">What each one is, what you'll learn, and how to take it further. All free, code included.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://github.com/DylanTombs/desk-rocket" target="_blank" rel="noopener noreferrer">desk-rocket</a> <span>· works on your own video</span></li>
+      <li><a href="https://github.com/DylanTombs/physics-projects" target="_blank" rel="noopener noreferrer">physics-projects</a> <span>· the code for the other four</span></li>
+      <li><a href="https://articles.adsabs.harvard.edu/pdf/1972ApJ...178..623T" target="_blank" rel="noopener noreferrer">Galactic Bridges and Tails</a> <span>· the 1972 galaxy paper</span></li>
+      <li><a href="https://opendata.cern.ch/record/5200" target="_blank" rel="noopener noreferrer">CERN's Higgs events</a> <span>· real data, no account</span></li>
+      <li><a href="https://gwosc.org/path/" target="_blank" rel="noopener noreferrer">LIGO's learning path</a> <span>· real black hole recordings</span></li>
+    </ol>
+  </nav>
+  <h2>1. Land a rocket on your desk</h2>
+  <figure><img src="img/rocket.jpg" alt="A simulated rocket landing on a real shelf, filmed with a phone" width="1080" height="900" loading="lazy"><figcaption>A simulated rocket landing on a real shelf, filmed with a phone</figcaption></figure>
+  <p>A rocket with one engine that has to brake, tilt and land upright. You write the controller that flies it.</p>
+  <ul class="extras">
+    <li><strong>Code:</strong> <a href="https://github.com/DylanTombs/desk-rocket" target="_blank" rel="noopener noreferrer">desk-rocket</a>. It lands 60 at once, and sliders change the wind, gravity and engine. With the wind at 2, only about a third land.</li>
+    <li><strong>Put it on your desk:</strong> give it a video from your phone and it lands the rocket there. <a href="https://colmap.github.io/" target="_blank" rel="noopener noreferrer">COLMAP</a> works out where your phone was.</li>
+    <li><strong>New to control?</strong> Steve Brunton's <a href="https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m" target="_blank" rel="noopener noreferrer">Control Bootcamp</a> is free on YouTube.</li>
+  </ul>
+  <p>You'll learn control theory, which is how real rockets and drones stay upright, and the basics of computer vision. To extend it, make it land on something that's moving, or train a reinforcement learning agent to fly it and race it against the controller.</p>
+  <h2>2. Crash two galaxies into each other</h2>
+  <figure><img src="img/galaxies.jpg" alt="180,000 simulated stars after a close pass" width="1080" height="900" loading="lazy"><figcaption>180,000 simulated stars after a close pass</figcaption></figure>
+  <p>Two galaxies fly past each other and gravity pulls their stars into long tails.</p>
+  <ul class="extras">
+    <li><strong>Code:</strong> <a href="https://github.com/DylanTombs/physics-projects/tree/main/galaxies" target="_blank" rel="noopener noreferrer">physics-projects/galaxies</a>. Change the mass, speed and tilt. Spin one backwards and it loses about half as many stars.</li>
+    <li><strong>The shortcut:</strong> stars feel the two centres but not each other, so it runs on a laptop. It comes from <a href="https://articles.adsabs.harvard.edu/pdf/1972ApJ...178..623T" target="_blank" rel="noopener noreferrer">a 1972 paper</a> by two brothers, Alar and Juri Toomre.</li>
+  </ul>
+  <p>You'll learn how to simulate gravity and keep it fast with thousands of stars. To extend it, recreate a photo of a real pair, like the Mice, or let every star pull on every other one so the galaxies actually merge.</p>
+  <h2>3. Find the Higgs boson in real CERN data</h2>
+  <figure><img src="img/cern.jpg" alt="A real collision from 20 July 2012, inside the CMS detector" width="1080" height="900" loading="lazy"><figcaption>A real collision from 20 July 2012, inside the CMS detector</figcaption></figure>
+  <p>A Higgs falls apart instantly, sometimes into four particles. Simulate that, then lay it over the real events CERN gives away.</p>
+  <ul class="extras">
+    <li><strong>Code:</strong> <a href="https://github.com/DylanTombs/physics-projects/tree/main/cern" target="_blank" rel="noopener noreferrer">physics-projects/cern</a>. Change the Higgs mass and the detector's blur. Your bump only lines up with the real events near 125.</li>
+    <li><strong>The data:</strong> <a href="https://opendata.cern.ch/record/5200" target="_blank" rel="noopener noreferrer">CERN's record 5200</a>, no account needed.</li>
+    <li><strong>See one in 3D:</strong> open a collision in CMS's own <a href="https://ispy-webgl.web.cern.ch/" target="_blank" rel="noopener noreferrer">viewer</a>. Its <a href="https://github.com/cms-outreach/ispy-webgl" target="_blank" rel="noopener noreferrer">code</a> is where the detector in the clip comes from.</li>
+  </ul>
+  <p>You'll learn how physicists find a particle they can't see, and how to compare a simulation with real data. To extend it, simulate the background too, or train a classifier to pick out the Higgs events.</p>
+  <h2>4. Release 40 pendulums and watch the chaos</h2>
+  <figure><img src="img/pendulums.jpg" alt="40 double pendulums, released almost identically" width="1080" height="900" loading="lazy"><figcaption>40 double pendulums, released almost identically</figcaption></figure>
+  <p>Hang one pendulum off another and it becomes chaotic. Forty that start almost the same swing together, then completely split. Start with this one.</p>
+  <ul class="extras">
+    <li><strong>Code:</strong> <a href="https://github.com/DylanTombs/physics-projects/tree/main/pendulums" target="_blank" rel="noopener noreferrer">physics-projects/pendulums</a>. Change the angles, lengths, weights and gravity. Start them low and there's no chaos, they stay together.</li>
+    <li><strong>Write your own:</strong> <a href="https://matplotlib.org/stable/gallery/animation/double_pendulum.html" target="_blank" rel="noopener noreferrer">Matplotlib has a short example</a> with the equations to start from.</li>
+  </ul>
+  <p>You'll learn how to turn equations of motion into code, and why tiny differences make some things impossible to predict. To extend it, add a third arm, or write a controller that balances it upright.</p>
+  <h2>5. Collide two black holes</h2>
+  <figure><img src="img/ligo.jpg" alt="The real recording is underneath. The discs and stars are made up for looks" width="1080" height="900" loading="lazy"><figcaption>The real recording is underneath. The discs and stars are made up for looks</figcaption></figure>
+  <p>Two black holes spiral in and merge, and the wave they make reaches Earth. LIGO recorded a real one in 2015, so you can lay yours on top.</p>
+  <ul class="extras">
+    <li><strong>Code:</strong> <a href="https://github.com/DylanTombs/physics-projects/tree/main/black_holes" target="_blank" rel="noopener noreferrer">physics-projects/black_holes</a>. Change the masses until your wave matches the recording. LIGO's answer was about 36 and 31 times the Sun.</li>
+    <li><strong>New to this?</strong> Start with LIGO's own <a href="https://gwosc.org/path/" target="_blank" rel="noopener noreferrer">learning path</a>, then <a href="https://arxiv.org/abs/1602.03837" target="_blank" rel="noopener noreferrer">the discovery paper</a>.</li>
+  </ul>
+  <p>You'll learn signal processing, which is pulling a tiny signal out of a lot of noise, and what gravitational waves tell us. To extend it, try LIGO's other events, or write a search that finds the best masses for you.</p>
+  <h2>The order I'd do it in</h2>
+  <ol class="extras">
+    <li><strong>Pendulums</strong>: one set of equations.</li>
+    <li><strong>Galaxies</strong>: the same idea with more stars.</li>
+    <li><strong>CERN</strong>: your first real data.</li>
+    <li><strong>Black holes</strong>: real data with a lot of noise.</li>
+    <li><strong>Rocket</strong>: do the landing first, then the video.</li>
+  </ol>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
