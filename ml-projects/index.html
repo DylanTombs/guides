@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 niche ML projects to learn</title>
+<meta name="description" content="Five machine learning projects from the reel: brain scans, racing drones, an image generator, a chess AI and an AI harness. Code included.">
+<meta property="og:title" content="5 niche ML projects to learn">
+<meta property="og:description" content="What each one teaches you, where to start, and how to take it further. All free, code included.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/ml-projects/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ol.extras{padding-left:1.3em;margin:0 0 18px}
+ol.extras li{margin:0 0 12px}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+pre{background:var(--soft);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 18px;line-height:1.5}
+pre code{background:none;padding:0;font-size:.8em}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body>
+<article>
+  <h1>5 niche ML projects to learn</h1>
+  <p class="subtitle">What each one teaches you, where to start, and how to take it further. All free, code included.</p>
+  <p class="byline"><strong>Dylan</strong> · Dec 2026</p>
+  <hr>
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://github.com/DylanTombs/ml-projects" target="_blank" rel="noopener noreferrer">ml-projects</a> <span>· the brain scan, the drones and the chess AI</span></li>
+      <li><a href="https://github.com/huggingface/notebooks/blob/main/diffusers/training_example.ipynb" target="_blank" rel="noopener noreferrer">Hugging Face's training notebook</a> <span>· the image generator</span></li>
+      <li><a href="https://github.com/DylanTombs/dylan-skills" target="_blank" rel="noopener noreferrer">AI harness</a> <span>· the skills in the clip</span></li>
+      <li><a href="https://huggingface.co/learn/deep-rl-course" target="_blank" rel="noopener noreferrer">Hugging Face's Deep RL course</a> <span>· if rewards are new to you</span></li>
+    </ol>
+  </nav>
+  <h2>1. Find brain tumours in MRI scans</h2>
+  <figure><img src="img/brain.jpg" alt="The AI's outline is red, the doctor's is green" width="1080" height="900" loading="lazy"><figcaption>The AI's outline is red, the doctor's is green</figcaption></figure>
+  <p>A neural network goes through a brain scan slice by slice and colours in the tumour. A doctor marked the same scans, so you can see how close it gets.</p>
+  <ul class="extras">
+    <li><strong>Code:</strong> <a href="https://github.com/DylanTombs/ml-projects/tree/main/brain_scan" target="_blank" rel="noopener noreferrer">ml-projects/brain_scan</a>. The model is already trained, by <a href="https://github.com/mateuszbuda/brain-segmentation-pytorch" target="_blank" rel="noopener noreferrer">Mateusz Buda</a>, so it works straight away. Add noise or blur and find the point where it stops working.</li>
+    <li><strong>The architecture:</strong> it's a U-Net. One half shrinks the image to work out what's there, the other half grows it back to work out where. The links across the middle keep the fine detail. The <a href="https://arxiv.org/abs/1505.04597" target="_blank" rel="noopener noreferrer">original paper</a> is short, and Figure 1 is the bit to understand.</li>
+  </ul>
+  <p>You'll learn segmentation, which is labelling every pixel instead of the whole image. It's also used for self-driving cars and satellite photos. To extend it, train it yourself on <a href="https://www.kaggle.com/datasets/mateuszbuda/lgg-mri-segmentation" target="_blank" rel="noopener noreferrer">the full dataset</a>, or point the same network at something else, like roads from above. It's for learning, not for diagnosing anyone.</p>
+  <h2>2. Teach drones to race</h2>
+  <figure><img src="img/drones.jpg" alt="Practice runs from one training, from the first round to the last" width="1080" height="900" loading="lazy"><figcaption>Practice runs from one training, from the first round to the last</figcaption></figure>
+  <p>Nobody tells the drone how to fly. It gets points for staying close to the route and loses them for crashing, then practises until it can fly through every gate.</p>
+  <ul class="extras">
+    <li><strong>Code:</strong> <a href="https://github.com/DylanTombs/ml-projects/tree/main/drone_race" target="_blank" rel="noopener noreferrer">ml-projects/drone_race</a>. It runs on <a href="https://github.com/learnsyslab/lsy_drone_racing" target="_blank" rel="noopener noreferrer">a racing simulator</a> from a robotics lab in Munich. The install is about 1.7 GB, but training took just over a minute on my Mac. Early rounds all crash, and by round 90 it finishes the track.</li>
+    <li><strong>The algorithm:</strong> PPO, one of the most used in reinforcement learning. It only lets the AI change a little at a time, so one bad round can't ruin it. New to this? Do the first units of <a href="https://huggingface.co/learn/deep-rl-course" target="_blank" rel="noopener noreferrer">the Deep RL course</a> first.</li>
+  </ul>
+  <p>You'll learn reinforcement learning, and that most of the work is choosing the reward. Get it slightly wrong and the drone finds a way to score points without doing what you wanted. To extend it, change the reward and watch how the flying changes, or try the harder levels, where the gates aren't quite where it expects.</p>
+  <h2>3. Build your own image generator</h2>
+  <figure><img src="img/diffusion.jpg" alt="Butterflies that don't exist, from a published run of the notebook" width="1080" height="900" loading="lazy"><figcaption>Butterflies that don't exist, from a published run of the notebook</figcaption></figure>
+  <p>You take real photos, bury them in noise, and train a network to remove it. Then you start from pure noise and it makes something new.</p>
+  <ul class="extras">
+    <li><strong>Code:</strong> <a href="https://github.com/huggingface/notebooks/blob/main/diffusers/training_example.ipynb" target="_blank" rel="noopener noreferrer">Hugging Face's notebook</a>, or <a href="https://colab.research.google.com/github/huggingface/notebooks/blob/main/diffusers/training_example.ipynb" target="_blank" rel="noopener noreferrer">open it in Colab</a> and turn on a GPU. Set <code>push_to_hub</code> to False if you don't want to upload your model.</li>
+    <li><strong>The architecture:</strong> a U-Net again, the same shape as the brain scan one. This time it looks at a noisy picture and guesses the noise. <a href="https://huggingface.co/blog/annotated-diffusion" target="_blank" rel="noopener noreferrer">The Annotated Diffusion Model</a> builds the whole thing from scratch and explains each part.</li>
+  </ul>
+  <p>You'll learn the idea behind Stable Diffusion. The real one adds two things: it works on a compressed version of the image so it's faster, and it reads your prompt. To extend it, swap the butterflies for your own photos, then add a label so you can ask for a certain type. <a href="https://huggingface.co/learn/diffusion-course" target="_blank" rel="noopener noreferrer">The diffusion course</a> covers both.</p>
+  <h2>4. Build a chess AI</h2>
+  <figure><img src="img/chess.jpg" alt="Each arrow is a move it's thinking about" width="1080" height="900" loading="lazy"><figcaption>Each arrow is a move it's thinking about</figcaption></figure>
+  <p>One small network looks at the board and gives two answers: which moves look good, and who's winning. A search then uses those answers to look ahead before it moves.</p>
+  <ul class="extras">
+    <li><strong>Code:</strong> <a href="https://github.com/DylanTombs/ml-projects/tree/main/chess_ai" target="_blank" rel="noopener noreferrer">ml-projects/chess_ai</a>. A trained model is included, so you can play it in your browser. Set the thoughts to 0 and it plays on instinct, which shows you how much the search is doing.</li>
+    <li><strong>Train your own:</strong> mine took 40 minutes on a laptop, using positions from <a href="https://database.lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a>. It then climbs Stockfish's easier settings until it loses. Mine got past 1770 and stopped at 1920, which is nowhere near full Stockfish.</li>
+  </ul>
+  <p>You'll learn tree search, and why a network and a search are better together than either alone. That's the idea behind <a href="https://arxiv.org/abs/1712.01815" target="_blank" rel="noopener noreferrer">AlphaZero</a>. Mine learns from positions Stockfish has already scored, while AlphaZero only learned from playing itself. So the best way to extend it is to let yours do the same.</p>
+  <h2>5. Build an AI harness</h2>
+  <figure><img src="img/harness.jpg" alt="Some of my skills, listed in Claude Code" width="1080" height="720" loading="lazy"><figcaption>Some of my skills, listed in Claude Code</figcaption></figure>
+  <p>The harness is everything around the model: the tools it can use, the instructions it gets, what it remembers and what it's allowed to do. It's why the same model can feel much better in one app than another.</p>
+  <ul class="extras">
+    <li><strong>Code:</strong> <a href="https://github.com/DylanTombs/dylan-skills" target="_blank" rel="noopener noreferrer">AI harness</a>, my own set of skills for Claude Code. The clip shows <a href="https://github.com/DylanTombs/dylan-skills/tree/main/security/skills/security-fix" target="_blank" rel="noopener noreferrer">security-fix</a>, which fixes what an audit found, and <a href="https://github.com/DylanTombs/dylan-skills/tree/main/security/skills/agent-drift" target="_blank" rel="noopener noreferrer">agent-drift</a>, which shows if a tool you trusted has changed.</li>
+    <li><strong>Make your own:</strong> a skill is a folder with one text file, so pick something you keep explaining to Claude and write it down. <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">The docs</a> show the format.</li>
+  </ul>
+  <p>You'll learn how agents really work: a model in a loop, picking a tool, reading the result and going again. To extend it, write that loop yourself with two or three tools. Read <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents</a> first.</p>
+  <h2>The order I'd do it in</h2>
+  <ol class="extras">
+    <li><strong>Brain scan</strong>: already trained, so you can start by breaking it.</li>
+    <li><strong>Image generator</strong>: the same network doing a different job.</li>
+    <li><strong>Chess AI</strong>: your first one trained on your own laptop.</li>
+    <li><strong>Drones</strong>: the biggest install, and rewards take some getting used to.</li>
+    <li><strong>AI harness</strong>: any time. It's the only one with no training.</li>
+  </ol>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
