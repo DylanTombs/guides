@@ -64,7 +64,7 @@ You'll learn how to get agents to check each other, which works for a lot more t
 
 ## 5. Build autoresearch
 
-![Left: the live page from a real run](img/autoresearch-live.jpg)
+![Left: every try in the notebook, from a real run](img/autoresearch-notebook.jpg)
 
 ![Right: the paper it wrote](img/autoresearch.jpg)
 
