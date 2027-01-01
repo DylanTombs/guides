@@ -4,6 +4,7 @@ Resource lists from my reels. If you commented a keyword and I sent you a link, 
 
 ```
 guides/
+├── agents/     5 projects to learn agentic engineering  jan 2027
 ├── ai/         how to keep up with AI               dec 2026
 ├── cpp/        5 free resources for C++             dec 2026
 ├── cyber/      5 cyber security projects to do now   dec 2026
@@ -24,6 +25,7 @@ guides/
 └── startup/    5 free things for your startup        nov 2026
 ```
 
+- **agents**: [read it here](agents/README.md) or [open the web version](https://dylantombs.github.io/guides/agents/)
 - **ai**: [read it here](ai/README.md) or [open the web version](https://dylantombs.github.io/guides/ai/)
 - **cpp**: [read it here](cpp/README.md) or [open the web version](https://dylantombs.github.io/guides/cpp/)
 - **cyber**: [read it here](cyber/README.md) or [open the web version](https://dylantombs.github.io/guides/cyber/)

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 projects to learn agentic engineering</title>
+<meta name="description" content="Five agentic engineering projects from the reel: a software factory, Kubernetes for agents, agent skills, a bug-hunting system and autoresearch.">
+<meta property="og:title" content="5 projects to learn agentic engineering">
+<meta property="og:description" content="A version of each one you can use, how it works, and how to build your own.">
+<meta property="og:image" content="https://dylantombs.github.io/guides/agents/og.png">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: formatted like a Substack post. White page, one 680px reading column: big sans title, grey subtitle,
+   byline, rule, a short list of quick links, then one section per item (heading, screenshot + caption, a line, a link),
+   extras as a plain list, and a subscribe box. Serif body, sans headings, black as the only accent. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a; --line:#e6e6e6; --soft:#f6f6f6;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Lora",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.65;margin:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:48px 64px;
+  -webkit-font-smoothing:antialiased}
+article{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2rem,6.5vw,2.6rem);line-height:1.15}
+.subtitle{font-family:var(--font-head);color:var(--muted);font-size:1.25rem;line-height:1.4;font-weight:400;margin:12px 0 0}
+.byline{font-family:var(--font-head);font-size:.875rem;color:var(--muted);margin:22px 0 0;display:flex;gap:6px;align-items:center}
+.byline strong{color:var(--fg);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:1.5rem;line-height:1.25;margin:44px 0 14px}
+p{margin:0 0 18px}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg)}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+.quick{background:var(--soft);border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.quick h3{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.quick ol{margin:0;padding-left:1.3em;font-family:var(--font-head);font-size:1rem;line-height:1.5}
+.quick li{margin:6px 0}
+.quick li span{color:var(--muted)}
+figure{margin:22px 0 18px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+figcaption{font-family:var(--font-head);font-size:.8125rem;color:var(--muted);text-align:center;margin-top:8px}
+.who{font-family:var(--font-head);font-size:.9375rem;color:var(--muted);margin:-6px 0 0}
+.go{font-family:var(--font-head);font-weight:600;font-size:1rem}
+ol.extras{padding-left:1.3em;margin:0 0 18px}
+ol.extras li{margin:0 0 12px}
+ul.extras{padding-left:1.2em;margin:0 0 18px}
+ul.extras li{margin:0 0 12px}
+pre{background:var(--soft);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 18px;line-height:1.5}
+pre code{background:none;padding:0;font-size:.8em}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.subscribe{border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;margin-top:48px;font-family:var(--font-head)}
+.subscribe p{color:var(--muted);font-size:1rem;margin:6px 0 18px}
+.subscribe a{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:12px 22px;border-radius:6px;min-height:44px}
+.subscribe a:hover{background:#333}
+footer{font-family:var(--font-head);color:var(--faint);font-size:.875rem;text-align:center;margin-top:36px}
+@media (max-width:480px){body{font-size:18px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article>
+  <h1>5 projects to learn agentic engineering</h1>
+  <p class="subtitle">A version of each one you can use, how it works, and how to build your own.</p>
+  <p class="byline"><strong>Dylan</strong> · Jan 2027</p>
+  <hr>
+  <nav class="quick" aria-label="Quick links">
+    <h3>The links</h3>
+    <ol>
+      <li><a href="https://github.com/DylanTombs/dylan-skills/tree/main/factory" target="_blank" rel="noopener noreferrer">Software factory</a> <span>· agents that plan, code and review your issues</span></li>
+      <li><a href="https://github.com/DylanTombs/kubernetes-for-agents" target="_blank" rel="noopener noreferrer">Kubernetes for agents</a> <span>· runs a fleet of Claude, ChatGPT, Gemini and Grok</span></li>
+      <li><a href="https://github.com/DylanTombs/dylan-skills" target="_blank" rel="noopener noreferrer">My agent skills</a> <span>· all of them, to use or copy from</span></li>
+      <li><a href="https://github.com/DylanTombs/dylan-skills/tree/main/security" target="_blank" rel="noopener noreferrer">Bug hunter</a> <span>· finds security bugs, proves them and fixes them</span></li>
+      <li><a href="https://github.com/DylanTombs/dylan-skills/tree/main/research" target="_blank" rel="noopener noreferrer">Research harness</a> <span>· a team of agents that runs experiments and writes the paper</span></li>
+    </ol>
+  </nav>
+  <p>Agentic engineering is everything you build around the model: the loop it runs in, what it can see, who checks its work and what happens when it fails. I've built a version of each one. Use mine, then change it or build your own.</p>
+  <h2>1. Build a software factory</h2>
+  <figure><div class="pair"><img src="img/factory.jpg" alt="Left: a factory, based on the paper" width="1080" height="900" loading="lazy"><img src="img/memory.jpg" alt="Right: the shared memory as it grows" width="1080" height="900" loading="lazy"></div><figcaption>Left: a factory, based on the paper. Right: the shared memory as it grows</figcaption></figure>
+  <p>A coding agent only speeds up the coding. A factory covers the rest as well: choosing what to build, reviewing it, testing it, and remembering what happened.</p>
+  <ul class="extras">
+    <li><strong>Use mine:</strong> <a href="https://github.com/DylanTombs/dylan-skills/tree/main/factory" target="_blank" rel="noopener noreferrer">Software factory</a>. Put issues on the board, or let it pull them in from GitHub. It plans each one for you to approve, then works on several at once in separate copies. One agent codes, a different one reviews, and it goes back if the tests fail. Only you can merge.</li>
+    <li><strong>The trick I like most:</strong> it runs the new tests on the old code too. If they still pass, they weren't testing the change, so it goes back.</li>
+    <li><strong>The memory:</strong> a folder of short notes that link to each other. Every agent reads the index first, then saves anything the next one should know. Open it in <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">Obsidian</a> and you get the graph.</li>
+    <li><strong>Build your own:</strong> start with two agents and your tests: one writes, one reviews, and the tests have the final say. Add the memory once you notice you're explaining the same thing twice.</li>
+  </ul>
+  <p>You'll learn how agents share context. A new agent knows nothing about what the last one did, so whatever isn't written down is lost. <a href="https://arxiv.org/abs/2609.36323" target="_blank" rel="noopener noreferrer">This paper from Microsoft and GitHub</a> shows what the big version looks like, and it's only six pages.</p>
+  <h2>2. Build Kubernetes for agents</h2>
+  <figure><img src="img/kubernetes.jpg" alt="Real Kubernetes, with simulated machines and agents" width="1080" height="900" loading="lazy"><figcaption>Real Kubernetes, with simulated machines and agents</figcaption></figure>
+  <p>One agent is easy to watch. With fifty, something has to start them on time, retry the ones that crash and stop the ones that spend too much. Kubernetes already does a lot of that for normal software.</p>
+  <ul class="extras">
+    <li><strong>Use mine:</strong> <a href="https://github.com/DylanTombs/kubernetes-for-agents" target="_blank" rel="noopener noreferrer">Kubernetes for agents</a>. Start with the demo, which is free and runs Claude, ChatGPT, Gemini and Grok side by side with made-up work. Then list your own agents in one file: what each one does, what starts it, who it hands its work to and how much it can spend.</li>
+    <li><strong>How it works:</strong> a small program called a <a href="https://kubernetes.io/docs/concepts/architecture/controller/" target="_blank" rel="noopener noreferrer">controller</a> looks at the cluster every second and does whatever is missing. That's how Kubernetes itself works, so you learn the real thing.</li>
+    <li><strong>Build your own:</strong> get one agent running in a container first, then give it a schedule, a time limit and a budget. Add the queue and hand-overs after that. <a href="https://github.com/DylanTombs/kubernetes-for-agents/blob/main/fleet/controller.py" target="_blank" rel="noopener noreferrer">My controller</a> is one file, so you can check yours against it.</li>
+  </ul>
+  <p>You'll learn orchestration, which is mostly deciding what happens when things go wrong. After that, look at <a href="https://github.com/kubernetes-sigs/agent-sandbox" target="_blank" rel="noopener noreferrer">Agent Sandbox</a>, the Kubernetes project for agents that need to stay running.</p>
+  <h2>3. Write your own agent skills</h2>
+  <figure><img src="img/skills.jpg" alt="One of my skills running in Claude Code" width="1080" height="680" loading="lazy"><figcaption>One of my skills running in Claude Code</figcaption></figure>
+  <p>A skill is a folder with a text file that tells the agent how you want something done. It only reads a short description until it needs the rest.</p>
+  <ul class="extras">
+    <li><strong>Use mine:</strong> <a href="https://github.com/DylanTombs/dylan-skills" target="_blank" rel="noopener noreferrer">my agent skills</a>. You can install one section or a single skill, so you don't need the whole repo. The one in the clip is <a href="https://github.com/DylanTombs/dylan-skills/tree/main/security/skills/security-fix" target="_blank" rel="noopener noreferrer">security-fix</a>.</li>
+    <li><strong>Build your own:</strong> pick something you keep explaining to your agent and write it down. <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">The docs</a> show the format. Spend the most time on the description, as that's how the agent decides when to use it.</li>
+  </ul>
+  <p>You'll learn context engineering, which is choosing what the model sees and when. More isn't better, because everything you add competes for its attention. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic's guide</a> explains it well. To extend it, run the same task with and without your skill and see if it actually helped.</p>
+  <h2>4. Build a bug-hunting system</h2>
+  <figure><img src="img/bugs.jpg" alt="Based on Cloudflare's harness. The numbers are theirs, the tools on each step are my example" width="1080" height="900" loading="lazy"><figcaption>Based on Cloudflare's harness. The numbers are theirs, the tools on each step are my example</figcaption></figure>
+  <p>Some agents look for security bugs, and others try to prove them wrong. Cloudflare's found 20,799 possible bugs, and only 12,057 made it through the checks.</p>
+  <ul class="extras">
+    <li><strong>Use mine:</strong> <a href="https://github.com/DylanTombs/dylan-skills/tree/main/security" target="_blank" rel="noopener noreferrer">Bug hunter</a>. Point it at a small project you own. It maps the ways in, sends an agent to each area, and has a different model try to disprove what they find. For the bugs left, it writes an attack that works, then a fix that stops it.</li>
+    <li><strong>Test it first:</strong> <a href="https://github.com/DylanTombs/dylan-skills/tree/main/security/skills/bug-hunter/bench/app" target="_blank" rel="noopener noreferrer">this practice shop</a> has ten bugs I planted, and a script that marks how many it found.</li>
+    <li><strong>Build your own:</strong> the rule to copy is that the agent that finds a bug never gets to confirm it. Then add a plain script that checks each file and quoted line is real, which catches anything made up without using a model.</li>
+  </ul>
+  <p>You'll learn how to get agents to check each other, which works for a lot more than security. To extend it, run it twice, as one pass misses things. <a href="https://blog.cloudflare.com/build-your-own-vulnerability-harness/" target="_blank" rel="noopener noreferrer">Cloudflare's write-up</a> is the best thing to read on this. Only test code you own or have permission to.</p>
+  <h2>5. Build autoresearch</h2>
+  <figure><img src="img/autoresearch.jpg" alt="The report from the clip: 6,611 laps from seven F1 races" width="1080" height="900" loading="lazy"><figcaption>The report from the clip: 6,611 laps from seven F1 races</figcaption></figure>
+  <p>You give a team of agents a question and a way to score the answer. They try things, measure them, keep what's better and go again while you do something else.</p>
+  <ul class="extras">
+    <li><strong>Use mine:</strong> <a href="https://github.com/DylanTombs/dylan-skills/tree/main/research" target="_blank" rel="noopener noreferrer">Research harness</a>. Put your data in a folder and ask your question. Once you've agreed the score, several agents test ideas at the same time and you watch on a live page. Then a sceptic tries to break the result, and you get a paper and a notebook.</li>
+    <li><strong>Start with F1:</strong> <a href="https://github.com/DylanTombs/dylan-skills/tree/main/research/skills/research-harness/examples/f1-tyres" target="_blank" rel="noopener noreferrer">this example</a> has everything set up to ask how much tyre wear slows an F1 car, with free data from <a href="https://openf1.org" target="_blank" rel="noopener noreferrer">OpenF1</a>.</li>
+    <li><strong>Build your own:</strong> you need three things: a file the agent can edit, a score it can't, and a log of what it tried. Lock the score, or sooner or later the agent improves the marking instead of the answer.</li>
+  </ul>
+  <p>You'll learn how to design an agent loop: what it can touch, how it's scored and when it stops. Keep some data back for one final check too, as trying lots of ideas on the same data will find one that only looks good. The idea comes from <a href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener noreferrer">Karpathy's autoresearch</a>, which does this to train a small language model.</p>
+  <h2>Where to start</h2>
+  <p>Pick the one closest to something you already want to build, and run mine on it. Once it works for you, change it until it's yours. If you get stuck or make something good with it, send it to me.</p>
+
+  <div class="subscribe">
+    <h3>Want more like this?</h3>
+    <p>AI, startups and tech on my Substack.</p>
+    <a href="https://substack.com/@dylantombs" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+  </div>
+
+  <footer>Dylan's free guide. Nothing to sign up for.</footer>
+</article>
+</body>
+</html>
