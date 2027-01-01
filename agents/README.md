@@ -64,12 +64,14 @@ You'll learn how to get agents to check each other, which works for a lot more t
 
 ## 5. Build autoresearch
 
-![The report from the clip: 6,611 laps from seven F1 races](img/autoresearch.jpg)
+![Left: the live page from a real run](img/autoresearch-live.jpg)
+
+![Right: the paper it wrote](img/autoresearch.jpg)
 
 You give a team of agents a question and a way to score the answer. They try things, measure them, keep what's better and go again while you do something else.
 
 - **Use mine:** [Research harness](https://github.com/DylanTombs/dylan-skills/tree/main/research). Put your data in a folder and ask your question. Once you've agreed the score, several agents test ideas at the same time and you watch on a live page. Then a sceptic tries to break the result, and you get a paper and a notebook.
-- **Start with F1:** [this example](https://github.com/DylanTombs/dylan-skills/tree/main/research/skills/research-harness/examples/f1-tyres) has everything set up to ask how much tyre wear slows an F1 car, with free data from [OpenF1](https://openf1.org).
+- **Start with F1:** [this example](https://github.com/DylanTombs/dylan-skills/tree/main/research/skills/research-harness/examples/f1-tyres) has everything set up to ask how much tyre wear slows an F1 car, with free data from [OpenF1](https://openf1.org). My run cost $1.37 and found that each extra lap on the same tyres makes a car about 0.06 seconds slower. [Read the paper it wrote](https://github.com/DylanTombs/dylan-skills/blob/main/research/skills/research-harness/examples/f1-tyres/finished/paper.pdf).
 - **Build your own:** you need three things: a file the agent can edit, a score it can't, and a log of what it tried. Lock the score, or sooner or later the agent improves the marking instead of the answer.
 
 You'll learn how to design an agent loop: what it can touch, how it's scored and when it stops. Keep some data back for one final check too, as trying lots of ideas on the same data will find one that only looks good. The idea comes from [Karpathy's autoresearch](https://github.com/karpathy/autoresearch), which does this to train a small language model.
